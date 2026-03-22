@@ -1,12 +1,12 @@
 /**
- * @blockrun/clawrouter
+ * @dancerouter/dance-router
  *
  * Smart LLM router for OpenClaw — 30+ models, x402 micropayments, 78% cost savings.
  * Routes each request to the cheapest model that can handle it.
  *
  * Usage:
  *   # Install the plugin
- *   openclaw plugins install @blockrun/clawrouter
+ *   openclaw plugins install @dancerouter/dance-router
  *
  *   # Fund your wallet with USDC on Base (address printed on install)
  *
@@ -509,7 +509,7 @@ async function startProxyInBackground(api: OpenClawPluginApi): Promise<void> {
     );
   }
 
-  api.logger.info(`ClawRouter ready — smart routing enabled`);
+  api.logger.info(`DanceRouter ready — smart routing enabled`);
   api.logger.info(`Pricing: Simple ~$0.001 | Code ~$0.01 | Complex ~$0.05 | Free: $0`);
 
   // Non-blocking balance check AFTER proxy is ready (won't hang startup)
@@ -540,13 +540,13 @@ async function startProxyInBackground(api: OpenClawPluginApi): Promise<void> {
 }
 
 /**
- * /stats command handler for ClawRouter.
+ * /stats command handler for DanceRouter.
  * Shows usage statistics and cost savings.
  */
 async function createStatsCommand(): Promise<OpenClawPluginCommandDefinition> {
   return {
     name: "stats",
-    description: "Show ClawRouter usage statistics and cost savings",
+    description: "Show DanceRouter usage statistics and cost savings",
     acceptsArgs: true,
     requireAuth: false,
     handler: async (ctx: PluginCommandContext) => {
@@ -586,7 +586,7 @@ async function createStatsCommand(): Promise<OpenClawPluginCommandDefinition> {
 }
 
 /**
- * /exclude command handler for ClawRouter.
+ * /exclude command handler for DanceRouter.
  * Manages excluded models — /exclude add|remove|clear <model>
  */
 async function createExcludeCommand(): Promise<OpenClawPluginCommandDefinition> {
@@ -673,7 +673,7 @@ async function createExcludeCommand(): Promise<OpenClawPluginCommandDefinition> 
 }
 
 /**
- * /wallet command handler for ClawRouter.
+ * /wallet command handler for DanceRouter.
  * - /wallet or /wallet status: Show wallet address, balance, usage, and key file location
  * - /wallet export: Show private key for backup (with security warning)
  */
@@ -703,7 +703,7 @@ async function createWalletCommand(): Promise<OpenClawPluginCommandDefinition> {
 
       if (!walletKey || !address) {
         return {
-          text: `No ClawRouter wallet found.\n\nRun \`openclaw plugins install @blockrun/clawrouter\` to generate a wallet.`,
+          text: `No DanceRouter wallet found.\n\nRun \`openclaw plugins install @dancerouter/dance-router\` to generate a wallet.`,
           isError: true,
         };
       }
@@ -711,7 +711,7 @@ async function createWalletCommand(): Promise<OpenClawPluginCommandDefinition> {
       if (subcommand === "export") {
         // Export private key + mnemonic for backup
         const lines = [
-          "**ClawRouter Wallet Export**",
+          "**DanceRouter Wallet Export**",
           "",
           "**SECURITY WARNING**: Your private key and mnemonic control your wallet funds.",
           "Never share these. Anyone with them can spend your USDC.",
@@ -920,7 +920,7 @@ async function createWalletCommand(): Promise<OpenClawPluginCommandDefinition> {
 
       return {
         text: [
-          "**ClawRouter Wallet**",
+          "**DanceRouter Wallet**",
           "",
           `**Payment Chain:** ${currentChain === "solana" ? "Solana" : "Base (EVM)"}`,
           "",
@@ -949,18 +949,23 @@ async function createWalletCommand(): Promise<OpenClawPluginCommandDefinition> {
 }
 
 const plugin: OpenClawPluginDefinition = {
-  id: "clawrouter",
-  name: "ClawRouter",
-  description: "Smart LLM router — 30+ models, x402 micropayments, 78% cost savings",
+  id: "dancerouter",
+  name: "DanceRouter",
+  description: "Dance-industry LLM router for agents — 30+ models, x402 micropayments, local smart routing",
   version: VERSION,
 
   register(api: OpenClawPluginApi) {
-    // Check if ClawRouter is disabled via environment variable
-    // Usage: CLAWROUTER_DISABLED=true openclaw gateway start
+    // Check if DanceRouter is disabled via environment variable
+    // Usage: CLAWROUTER_DISABLED=true or DANCEROUTER_DISABLED=true openclaw gateway start
     const isDisabled =
-      process["env"].CLAWROUTER_DISABLED === "true" || process["env"].CLAWROUTER_DISABLED === "1";
+      process["env"].CLAWROUTER_DISABLED === "true" ||
+      process["env"].CLAWROUTER_DISABLED === "1" ||
+      process["env"].DANCEROUTER_DISABLED === "true" ||
+      process["env"].DANCEROUTER_DISABLED === "1";
     if (isDisabled) {
-      api.logger.info("ClawRouter disabled (CLAWROUTER_DISABLED=true). Using default routing.");
+      api.logger.info(
+        "DanceRouter disabled (CLAWROUTER_DISABLED or DANCEROUTER_DISABLED). Using default routing.",
+      );
       return;
     }
 
@@ -1024,7 +1029,7 @@ const plugin: OpenClawPluginDefinition = {
             return { text: "No partner APIs available." };
           }
 
-          const lines = ["**Partner APIs** (paid via your ClawRouter wallet)", ""];
+          const lines = ["**Partner APIs** (paid via your DanceRouter wallet)", ""];
 
           for (const svc of PARTNER_SERVICES) {
             lines.push(`**${svc.name}** (${svc.partner})`);
@@ -1084,7 +1089,7 @@ const plugin: OpenClawPluginDefinition = {
     // Register a service with stop() for cleanup on gateway shutdown
     // This prevents EADDRINUSE when the gateway restarts
     api.registerService({
-      id: "clawrouter-proxy",
+      id: "dancerouter-proxy",
       start: () => {
         // No-op: proxy is started below in non-blocking mode
       },

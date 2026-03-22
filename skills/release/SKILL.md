@@ -139,9 +139,9 @@ The release notes **must** match the CHANGELOG entry exactly.
 npm publish --access public
 ```
 
-Verify: https://npmjs.com/package/@blockrun/clawrouter
+Verify: https://npmjs.com/package/@dancerouter/dance-router
 
-Expected output: `+ @blockrun/clawrouter@{VERSION}`
+Expected output: `+ @dancerouter/dance-router@{VERSION}`
 
 ---
 
@@ -160,7 +160,7 @@ head -10 CHANGELOG.md
 grep CURRENT_CLAWROUTER_VERSION /Users/vickyfu/Documents/blockrun-web/blockrun/src/app/api/v1/chat/completions/route.ts
 
 # 4. npm package is live
-npm view @blockrun/clawrouter version
+npm view @dancerouter/dance-router version
 
 # 5. GitHub tag exists
 git tag | grep v{VERSION}

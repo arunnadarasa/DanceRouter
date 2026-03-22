@@ -34,13 +34,13 @@ describe("/debug command", () => {
       choices: Array<{ message: { role: string; content: string }; finish_reason: string }>;
     };
 
-    expect(body.model).toBe("clawrouter/debug");
+    expect(body.model).toBe("dancerouter/debug");
     expect(body.id).toMatch(/^chatcmpl-debug-/);
     expect(body.choices).toHaveLength(1);
     expect(body.choices[0].finish_reason).toBe("stop");
 
     const content = body.choices[0].message.content;
-    expect(content).toContain("ClawRouter Debug");
+    expect(content).toContain("DanceRouter Debug");
     expect(content).toContain("Profile:");
     expect(content).toContain("Tier:");
     expect(content).toContain("Model:");
@@ -67,7 +67,7 @@ describe("/debug command", () => {
     };
 
     const content = body.choices[0].message.content;
-    expect(content).toContain("ClawRouter Debug");
+    expect(content).toContain("DanceRouter Debug");
     // A coding prompt should score on codePresence
     expect(content).toContain("codePresence:");
   });
@@ -90,8 +90,8 @@ describe("/debug command", () => {
     const text = await res.text();
     expect(text).toContain("data: ");
     expect(text).toContain("[DONE]");
-    expect(text).toContain("ClawRouter Debug");
-    expect(text).toContain("clawrouter/debug");
+    expect(text).toContain("DanceRouter Debug");
+    expect(text).toContain("dancerouter/debug");
   });
 
   it("works with eco routing profile", async () => {
@@ -135,7 +135,7 @@ describe("/debug command", () => {
   it("does not intercept normal messages that just contain 'debug'", async () => {
     // "debug my code" should NOT trigger the /debug handler
     // This request goes upstream — so it will fail without a funded wallet,
-    // but the key thing is it should NOT return clawrouter/debug model
+    // but the key thing is it should NOT return dancerouter/debug model
     const res = await fetch(`${getTestProxyUrl()}/v1/chat/completions`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -145,10 +145,10 @@ describe("/debug command", () => {
       }),
     });
 
-    // Whether it succeeds or fails upstream, the model should not be "clawrouter/debug"
+    // Whether it succeeds or fails upstream, the model should not be "dancerouter/debug"
     if (res.status === 200) {
       const body = (await res.json()) as { model: string };
-      expect(body.model).not.toBe("clawrouter/debug");
+      expect(body.model).not.toBe("dancerouter/debug");
     }
     // If it's a non-200 (payment error), that's fine — it means it went upstream (not intercepted)
   }, 30_000);

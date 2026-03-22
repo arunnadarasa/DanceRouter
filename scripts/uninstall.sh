@@ -23,7 +23,7 @@ kill_port_processes() {
   fi
 }
 
-echo "🦞 ClawRouter Uninstall"
+echo "🦞 DanceRouter Uninstall"
 echo ""
 
 # 1. Stop proxy
@@ -32,7 +32,7 @@ kill_port_processes 8402
 
 # 2. Remove plugin files
 echo "→ Removing plugin files..."
-rm -rf ~/.openclaw/extensions/clawrouter
+rm -rf ~/.openclaw/extensions/dancerouter ~/.openclaw/extensions/clawrouter
 
 # 3. Clean openclaw.json
 echo "→ Cleaning openclaw.json..."
@@ -58,9 +58,17 @@ try {
     changed = true;
   }
 
-  // Remove plugin entries
+  // Remove plugin entries (DanceRouter + legacy ClawRouter)
+  if (config.plugins?.entries?.dancerouter) {
+    delete config.plugins.entries.dancerouter;
+    changed = true;
+  }
   if (config.plugins?.entries?.clawrouter) {
     delete config.plugins.entries.clawrouter;
+    changed = true;
+  }
+  if (config.plugins?.installs?.dancerouter) {
+    delete config.plugins.installs.dancerouter;
     changed = true;
   }
   if (config.plugins?.installs?.clawrouter) {
@@ -71,9 +79,8 @@ try {
   // Remove from plugins.allow
   if (Array.isArray(config.plugins?.allow)) {
     const before = config.plugins.allow.length;
-    config.plugins.allow = config.plugins.allow.filter(
-      p => p !== 'clawrouter' && p !== '@blockrun/clawrouter'
-    );
+    const legacy = ['dancerouter', '@dancerouter/dance-router', 'clawrouter', '@blockrun/clawrouter'];
+    config.plugins.allow = config.plugins.allow.filter((p) => !legacy.includes(p));
     if (config.plugins.allow.length !== before) {
       console.log('  Removed from plugins.allow');
       changed = true;
@@ -151,7 +158,7 @@ echo "→ Cleaning models cache..."
 rm -f ~/.openclaw/agents/*/agent/models.json 2>/dev/null || true
 
 echo ""
-echo "✓ ClawRouter uninstalled"
+echo "✓ DanceRouter uninstalled"
 echo ""
 echo "Restart OpenClaw to apply changes:"
 echo "  openclaw gateway restart"

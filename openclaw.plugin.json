@@ -1,7 +1,7 @@
 {
-  "id": "clawrouter",
-  "name": "ClawRouter",
-  "description": "Smart LLM router — 41+ models, x402 micropayments, 92% cost savings",
+  "id": "dancerouter",
+  "name": "DanceRouter",
+  "description": "Dance-industry LLM router — 41+ models, x402 micropayments, local smart routing (fork of ClawRouter)",
   "skills": ["./skills"],
   "configSchema": {
     "type": "object",

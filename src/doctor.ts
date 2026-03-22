@@ -355,7 +355,7 @@ async function analyzeWithAI(
         messages: [
           {
             role: "system",
-            content: `You are a technical support expert for BlockRun and ClawRouter.
+            content: `You are a technical support expert for BlockRun and DanceRouter.
 Analyze the diagnostics and:
 1. Identify the root cause of any issues
 2. Provide specific, actionable fix commands (bash)

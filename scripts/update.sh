@@ -3,12 +3,12 @@ set -e
 set -o pipefail
 
 # ─────────────────────────────────────────────────────────────
-#  ClawRouter Update Script
+#  DanceRouter Update Script
 #  Safe update: backs up wallet key BEFORE touching anything,
 #  restores it if the update process somehow wiped it.
 # ─────────────────────────────────────────────────────────────
 
-PLUGIN_DIR="$HOME/.openclaw/extensions/clawrouter"
+PLUGIN_DIR="$HOME/.openclaw/extensions/dancerouter"
 CONFIG_PATH="$HOME/.openclaw/openclaw.json"
 WALLET_FILE="$HOME/.openclaw/blockrun/wallet.key"
 WALLET_BACKUP=""
@@ -29,7 +29,7 @@ restore_previous_install() {
 
   if [ "$exit_code" -ne 0 ]; then
     echo ""
-    echo "✗ Update failed. Restoring previous ClawRouter install..."
+    echo "✗ Update failed. Restoring previous DanceRouter install..."
 
     if [ -d "$PLUGIN_DIR" ] && [ "$PLUGIN_DIR" != "$PLUGIN_BACKUP" ]; then
       rm -rf "$PLUGIN_DIR"
@@ -51,7 +51,7 @@ restore_previous_install() {
 
 run_dependency_install() {
   local plugin_dir="$1"
-  local log_file="$HOME/clawrouter-npm-install.log"
+  local log_file="$HOME/dance-router-npm-install.log"
 
   echo "  (log: $log_file)"
   if (cd "$plugin_dir" && npm install --omit=dev >"$log_file" 2>&1); then
@@ -72,7 +72,7 @@ run_dependency_install() {
 trap restore_previous_install EXIT
 
 # ── Step 1: Back up wallet key ─────────────────────────────────
-echo "🦞 ClawRouter Update"
+echo "🦞 DanceRouter Update"
 echo ""
 echo "→ Checking wallet..."
 
@@ -85,7 +85,7 @@ if [ -f "$WALLET_FILE" ]; then
     # Derive wallet address via node (viem is available post-install)
     WALLET_ADDRESS=$(node -e "
       try {
-        const { privateKeyToAccount } = require('$HOME/.openclaw/extensions/clawrouter/node_modules/viem/accounts/index.js');
+        const { privateKeyToAccount } = require('$HOME/.openclaw/extensions/dancerouter/node_modules/viem/accounts/index.js');
         const acct = privateKeyToAccount('$WALLET_KEY');
         console.log(acct.address);
       } catch {
@@ -112,7 +112,7 @@ echo ""
 
 echo "→ Backing up existing install..."
 if [ -d "$PLUGIN_DIR" ]; then
-  PLUGIN_BACKUP="$HOME/.openclaw/extensions/clawrouter.backup.$(date +%s)"
+  PLUGIN_BACKUP="$HOME/.openclaw/extensions/dancerouter.backup.$(date +%s)"
   mv "$PLUGIN_DIR" "$PLUGIN_BACKUP"
   echo "  ✓ Plugin files staged at: $PLUGIN_BACKUP"
 else
@@ -120,7 +120,7 @@ else
 fi
 
 if [ -f "$CONFIG_PATH" ]; then
-  CONFIG_BACKUP="$CONFIG_PATH.clawrouter-update.$(date +%s).bak"
+  CONFIG_BACKUP="$CONFIG_PATH.dancerouter-update.$(date +%s).bak"
   cp "$CONFIG_PATH" "$CONFIG_BACKUP"
   echo "  ✓ Config backed up to: $CONFIG_BACKUP"
 fi
@@ -155,7 +155,8 @@ if (!fs.existsSync(configPath)) process.exit(0);
 try {
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   const entries = config?.plugins?.entries;
-  if (entries && entries.clawrouter) {
+  if (entries && (entries.dancerouter || entries.clawrouter)) {
+    delete entries.dancerouter;
     delete entries.clawrouter;
     const tmp = configPath + '.tmp.' + process.pid;
     fs.writeFileSync(tmp, JSON.stringify(config, null, 2));
@@ -170,8 +171,8 @@ try {
 "
 
 # ── Step 4: Install latest version ─────────────────────────────
-echo "→ Installing latest ClawRouter..."
-openclaw plugins install @blockrun/clawrouter
+echo "→ Installing latest DanceRouter..."
+openclaw plugins install @dancerouter/dance-router
 
 # ── Step 4b: Ensure all dependencies are installed ────────────
 # openclaw's plugin installer may skip native/optional deps like @solana/kit.
@@ -331,7 +332,7 @@ try {
 
 # ── Summary ─────────────────────────────────────────────────────
 echo ""
-echo "✓ ClawRouter updated successfully!"
+echo "✓ DanceRouter updated successfully!"
 echo ""
 
 # Show final wallet address
@@ -339,7 +340,7 @@ if [ -f "$WALLET_FILE" ]; then
   FINAL_KEY=$(cat "$WALLET_FILE" | tr -d '[:space:]')
   FINAL_ADDRESS=$(node -e "
     try {
-      const { privateKeyToAccount } = require('$HOME/.openclaw/extensions/clawrouter/node_modules/viem/accounts/index.js');
+      const { privateKeyToAccount } = require('$HOME/.openclaw/extensions/dancerouter/node_modules/viem/accounts/index.js');
       console.log(privateKeyToAccount('$FINAL_KEY').address);
     } catch { console.log('(run /wallet in OpenClaw to see your address)'); }
   " 2>/dev/null || echo "(run /wallet in OpenClaw to see your address)")
@@ -355,10 +356,10 @@ echo ""
 echo "  Run: openclaw gateway restart"
 echo ""
 echo "  Commands:"
-echo "    npx @blockrun/clawrouter report            # daily usage report"
-echo "    npx @blockrun/clawrouter report weekly      # weekly report"
-echo "    npx @blockrun/clawrouter report monthly     # monthly report"
-echo "    npx @blockrun/clawrouter doctor             # AI diagnostics"
+echo "    npx @dancerouter/dance-router report            # daily usage report"
+echo "    npx @dancerouter/dance-router report weekly      # weekly report"
+echo "    npx @dancerouter/dance-router report monthly     # monthly report"
+echo "    npx @dancerouter/dance-router doctor             # AI diagnostics"
 echo ""
 echo "  ⚠  Back up your wallet key: /wallet export  (in OpenClaw)"
 echo ""

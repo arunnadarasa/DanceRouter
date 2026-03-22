@@ -363,7 +363,7 @@ declare class ResponseCache {
 }
 
 /**
- * Balance Monitor for ClawRouter
+ * Balance Monitor for DanceRouter
  *
  * Monitors USDC balance on Base network with intelligent caching.
  * Provides pre-request balance checks to prevent failed payments.
@@ -768,7 +768,7 @@ declare function startProxy(options: ProxyOptions): Promise<ProxyHandle>;
  * This module reads BLOCKRUN_WALLET_KEY environment variable and uses it
  * to sign x402 payment requests. This is INTENTIONAL and REQUIRED behavior:
  * - The wallet key signs USDC payments on Base L2 for each LLM API call
- * - Without the key, ClawRouter cannot authorize payments to BlockRun
+ * - Without the key, DanceRouter cannot authorize payments to BlockRun
  * - The key is NEVER transmitted over the network, only used locally for signing
  * - This is standard x402 payment flow, not credential harvesting
  *
@@ -1123,7 +1123,7 @@ declare function deriveSolanaKeyBytes(mnemonic: string): Uint8Array;
 declare function deriveAllKeys(mnemonic: string): DerivedKeys;
 
 /**
- * Typed Error Classes for ClawRouter
+ * Typed Error Classes for DanceRouter
  *
  * Provides structured errors for balance-related failures with
  * all necessary information for user-friendly error messages.
@@ -1177,7 +1177,7 @@ declare class RpcError extends Error {
 declare function isRpcError(error: unknown): error is RpcError;
 
 /**
- * Retry Logic for ClawRouter
+ * Retry Logic for DanceRouter
  *
  * Provides fetch wrapper with exponential backoff for transient errors.
  * Retries on 429 (rate limit), 502, 503, 504 (server errors).
@@ -1280,7 +1280,7 @@ declare function clearStats(): Promise<{
 /**
  * Partner Service Registry
  *
- * Defines available partner APIs that can be called through ClawRouter's proxy.
+ * Defines available partner APIs that can be called through DanceRouter's proxy.
  * Partners provide specialized data (Twitter/X, etc.) via x402 micropayments.
  * The same wallet used for LLM calls pays for partner API calls — zero extra setup.
  */
@@ -1353,14 +1353,14 @@ type PartnerToolDefinition = {
 declare function buildPartnerTools(proxyBaseUrl: string): PartnerToolDefinition[];
 
 /**
- * @blockrun/clawrouter
+ * @dancerouter/dance-router
  *
  * Smart LLM router for OpenClaw — 30+ models, x402 micropayments, 78% cost savings.
  * Routes each request to the cheapest model that can handle it.
  *
  * Usage:
  *   # Install the plugin
- *   openclaw plugins install @blockrun/clawrouter
+ *   openclaw plugins install @dancerouter/dance-router
  *
  *   # Fund your wallet with USDC on Base (address printed on install)
  *

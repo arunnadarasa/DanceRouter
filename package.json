@@ -1,12 +1,12 @@
 {
-  "name": "@blockrun/clawrouter",
-  "version": "0.12.66",
-  "description": "Smart LLM router — save 85% on inference costs. 46+ models, one wallet, x402 micropayments.",
+  "name": "@dancerouter/dance-router",
+  "version": "0.13.0",
+  "description": "DanceRouter — smart LLM router for dance & choreography agents. 46+ models, one wallet, x402 micropayments (fork of ClawRouter).",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "clawrouter": "./dist/cli.js"
+    "dancerouter": "./dist/cli.js"
   },
   "openclaw": {
     "extensions": [
@@ -56,19 +56,20 @@
     "blockrun",
     "x402",
     "usdc",
+    "dance",
+    "choreography",
     "cost-optimization",
     "openai",
     "anthropic",
     "gemini",
     "deepseek",
-    "usdc-hackathon-winner",
     "agentic-commerce"
   ],
-  "author": "BlockRun <hello@blockrun.ai>",
+  "author": "DanceRouter contributors (fork of ClawRouter by BlockRun)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BlockRunAI/ClawRouter.git"
+    "url": "git+https://github.com/arunnadarasa/DanceRouter.git"
   },
   "dependencies": {
     "@scure/bip32": "^2.0.1",

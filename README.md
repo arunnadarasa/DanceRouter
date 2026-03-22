@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="ClawRouter Banner" width="600">
+<img src="assets/banner.png" alt="DanceRouter Banner" width="600">
 
-<h1>The LLM router built for autonomous agents</h1>
+<h1>DanceRouter — LLM routing for dance & autonomous agents</h1>
 
 <p>Agents can't sign up for accounts. Agents can't enter credit cards.<br>
 Agents can only sign transactions.<br><br>
-<strong>ClawRouter is the only LLM router that lets agents operate independently.</strong></p>
+<strong>DanceRouter</strong> is a <a href="https://github.com/BlockRunAI/ClawRouter">ClawRouter</a> fork: the same agent-native router (wallet auth, x402 USDC, local smart routing), packaged for choreography, teaching, battles, and dance-tech agents.</p>
 
 <br>
 
@@ -16,8 +16,7 @@ Agents can only sign transactions.<br><br>
 <img src="https://img.shields.io/badge/💰_x402_USDC-purple?style=for-the-badge" alt="x402 USDC">&nbsp;
 <img src="https://img.shields.io/badge/🔓_Open_Source-green?style=for-the-badge" alt="Open source">
 
-[![npm version](https://img.shields.io/npm/v/@blockrun/clawrouter.svg?style=flat-square&color=cb3837)](https://npmjs.com/package/@blockrun/clawrouter)
-[![npm downloads](https://img.shields.io/npm/dm/@blockrun/clawrouter.svg?style=flat-square&color=blue)](https://npmjs.com/package/@blockrun/clawrouter)
+[![npm version](https://img.shields.io/npm/v/@dancerouter/dance-router.svg?style=flat-square&color=cb3837)](https://npmjs.com/package/@dancerouter/dance-router)
 [![GitHub stars](https://img.shields.io/github/stars/BlockRunAI/ClawRouter?style=flat-square)](https://github.com/BlockRunAI/ClawRouter)
 [![CI](https://img.shields.io/github/actions/workflow/status/BlockRunAI/ClawRouter/ci.yml?style=flat-square&label=CI)](https://github.com/BlockRunAI/ClawRouter/actions)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
@@ -32,17 +31,23 @@ Agents can only sign transactions.<br><br>
 
 </div>
 
-> **ClawRouter** is an open-source smart LLM router that reduces AI API costs by up to 92%. It analyzes each request across 15 dimensions and routes to the cheapest capable model in under 1ms, entirely locally. ClawRouter is the only LLM router built for autonomous AI agents — it uses wallet signatures for authentication (no API keys) and USDC micropayments via the x402 protocol (no credit cards). 44+ models from OpenAI, Anthropic, Google, xAI, DeepSeek, and more. MIT licensed.
+> **DanceRouter** is an open-source fork of [ClawRouter](https://github.com/BlockRunAI/ClawRouter): smart LLM routing that can reduce API costs by up to 92%. It scores each request locally and routes to a capable model in under 1ms. Wallet signatures replace API keys; USDC micropayments use [x402](https://x402.org). 44+ models from OpenAI, Anthropic, Google, xAI, DeepSeek, and more. MIT licensed. See [docs/dance-ecosystem.md](docs/dance-ecosystem.md) for ClawHub skills (Krump, battles, DanceTech, etc.).
+
+## Credits
+
+- **[ClawRouter](https://github.com/BlockRunAI/ClawRouter)** — This project is a fork of ClawRouter by [BlockRun](https://blockrun.ai). The core routing, x402 USDC payments, BlockRun API integration, and OpenClaw plugin design come from upstream. [ClawRouter](https://github.com/BlockRunAI/ClawRouter) remains the authoritative source for that stack; DanceRouter adds dance-industry branding, documentation ([docs/dance-ecosystem.md](docs/dance-ecosystem.md)), and the `@dancerouter/dance-router` package name.
+- **License** — MIT, consistent with upstream. Attribution detail: [NOTICE](NOTICE).
+- If you use DanceRouter, please **star [ClawRouter](https://github.com/BlockRunAI/ClawRouter)** to support the original maintainers.
 
 ---
 
-## Why ClawRouter exists
+## Why DanceRouter exists
 
 Every other LLM router was built for **human developers** — create an account, get an API key, pick a model from a dashboard, pay with a credit card.
 
 **Agents can't do any of that.**
 
-ClawRouter is built for the agent-first world:
+DanceRouter is built for the agent-first world:
 
 - **No accounts** — a wallet is generated locally, no signup
 - **No API keys** — your wallet signature IS authentication
@@ -56,7 +61,7 @@ This is the stack that lets agents operate autonomously: **x402 + USDC + local r
 
 ## How it compares
 
-|                  | OpenRouter        | LiteLLM          | Martian           | Portkey           | **ClawRouter**          |
+|                  | OpenRouter        | LiteLLM          | Martian           | Portkey           | **DanceRouter**          |
 | ---------------- | ----------------- | ---------------- | ----------------- | ----------------- | ----------------------- |
 | **Models**       | 200+              | 100+             | Smart routing     | Gateway           | **44+**                 |
 | **Routing**      | Manual selection  | Manual selection | Smart (closed)    | Observability     | **Smart (open source)** |
@@ -84,6 +89,19 @@ openclaw gateway restart
 ```
 
 Done. Smart routing (`blockrun/auto`) is now your default model.
+
+**Install via npm (this fork):**
+
+```bash
+openclaw plugins install @dancerouter/dance-router
+openclaw gateway restart
+```
+
+The upstream installer (`curl … | bash` from BlockRun) still targets **ClawRouter**; use **npm** for DanceRouter until a dedicated installer exists.
+
+### Works with (dance ecosystem)
+
+Optional [ClawHub](https://clawhub.ai) skills for movement, battles, and protocols — install separately: [docs/dance-ecosystem.md](docs/dance-ecosystem.md). Community: [RyuAsura Dojo](https://asura.lovable.app/).
 
 ---
 
@@ -271,7 +289,7 @@ USDC stays in your wallet until spent — non-custodial. Price is visible in the
 <tr>
 <td width="50%" align="center">
 <strong>Smart Routing in Action</strong><br><br>
-<img src="docs/clawrouter-savings.png" alt="ClawRouter savings" width="400">
+<img src="docs/clawrouter-savings.png" alt="DanceRouter savings" width="400">
 </td>
 <td width="50%" align="center">
 <strong>Telegram Integration</strong><br><br>
@@ -317,7 +335,7 @@ Exclusions persist across restarts (`~/.openclaw/blockrun/exclude-models.json`).
 **When things go wrong, run the doctor:**
 
 ```bash
-npx @blockrun/clawrouter doctor
+npx @dancerouter/dance-router doctor
 ```
 
 This collects diagnostics and sends them to Claude Sonnet for AI-powered analysis:
@@ -346,14 +364,14 @@ The local proxy isn't running. Run `openclaw gateway restart` to fix.
 **Use Opus for complex issues:**
 
 ```bash
-npx @blockrun/clawrouter doctor opus
+npx @dancerouter/dance-router doctor opus
 ```
 
 **Ask a specific question:**
 
 ```bash
-npx @blockrun/clawrouter doctor "why is my request failing?"
-npx @blockrun/clawrouter doctor opus "深度分析我的配置"
+npx @dancerouter/dance-router doctor "why is my request failing?"
+npx @dancerouter/dance-router doctor opus "深度分析我的配置"
 ```
 
 **Cost:** Sonnet ~$0.003 (default) | Opus ~$0.01
@@ -363,12 +381,18 @@ npx @blockrun/clawrouter doctor opus "深度分析我的配置"
 ## Development
 
 ```bash
-git clone https://github.com/BlockRunAI/ClawRouter.git
-cd ClawRouter
+git clone https://github.com/arunnadarasa/DanceRouter.git
+cd DanceRouter
 npm install
 npm run build
 npm test
 ```
+
+---
+
+## Upstream
+
+DanceRouter is derived from **[ClawRouter](https://github.com/BlockRunAI/ClawRouter)** (MIT). BlockRun API endpoints, `BLOCKRUN_*` environment variables, and the official `curl … https://blockrun.ai/ClawRouter-update` installer remain **upstream ClawRouter** artifacts; this fork adds branding and dance-ecosystem documentation. See [NOTICE](NOTICE).
 
 ---
 
@@ -390,7 +414,7 @@ npm test
 <tr>
 <td width="50%">
 
-### ⚡ ClawRouter
+### ⚡ DanceRouter
 
 **The LLM router built for autonomous agents**
 
@@ -433,23 +457,23 @@ The first X analytics an agent can call. One function call = one intelligence re
 
 ## Frequently Asked Questions
 
-### What is ClawRouter?
-ClawRouter is an open-source (MIT licensed) smart LLM router built for autonomous AI agents. It analyzes each request across 15 dimensions and routes to the cheapest capable model in under 1ms, entirely locally — no external API calls needed for routing decisions.
+### What is DanceRouter?
+DanceRouter is an open-source (MIT licensed) smart LLM router built for autonomous AI agents. It analyzes each request across 15 dimensions and routes to the cheapest capable model in under 1ms, entirely locally — no external API calls needed for routing decisions.
 
-### How much can ClawRouter save on LLM costs?
-ClawRouter's blended average cost is $2.05 per million tokens compared to $25/M for Claude Opus, representing 92% savings. Actual savings depend on your workload — simple queries are routed to budget models (as low as $0/request with NVIDIA free tier), while complex tasks get premium models.
+### How much can DanceRouter save on LLM costs?
+DanceRouter's blended average cost is $2.05 per million tokens compared to $25/M for Claude Opus, representing 92% savings. Actual savings depend on your workload — simple queries are routed to budget models (as low as $0/request with NVIDIA free tier), while complex tasks get premium models.
 
-### How does ClawRouter compare to OpenRouter?
-ClawRouter is open source and runs locally. It uses wallet-based authentication (no API keys) and USDC per-request payments (no credit cards or subscriptions). OpenRouter requires an account, API key, and credit card. ClawRouter also features smart routing — it automatically picks the best model for each request, while OpenRouter requires manual model selection.
+### How does DanceRouter compare to OpenRouter?
+DanceRouter is open source and runs locally. It uses wallet-based authentication (no API keys) and USDC per-request payments (no credit cards or subscriptions). OpenRouter requires an account, API key, and credit card. DanceRouter also features smart routing — it automatically picks the best model for each request, while OpenRouter requires manual model selection.
 
-### How does ClawRouter compare to LiteLLM?
-Both are open source and run locally. But ClawRouter adds smart routing (automatic model selection), wallet-based auth, and USDC payments. LiteLLM requires you to bring your own API keys and manually choose models.
+### How does DanceRouter compare to LiteLLM?
+Both are open source and run locally. But DanceRouter adds smart routing (automatic model selection), wallet-based auth, and USDC payments. LiteLLM requires you to bring your own API keys and manually choose models.
 
-### What agents does ClawRouter work with?
-ClawRouter integrates with OpenClaw (Claude Code), ElizaOS, and any agent that makes OpenAI-compatible API calls. It runs as a local proxy on port 8402.
+### What agents does DanceRouter work with?
+DanceRouter integrates with OpenClaw (Claude Code), ElizaOS, and any agent that makes OpenAI-compatible API calls. It runs as a local proxy on port 8402.
 
-### Is ClawRouter free?
-ClawRouter itself is free and MIT licensed. You pay only for the LLM API calls routed through it — and NVIDIA GPT-OSS models are completely free, so you can even use it at zero cost.
+### Is DanceRouter free?
+DanceRouter itself is free and MIT licensed. You pay only for the LLM API calls routed through it — and NVIDIA GPT-OSS models are completely free, so you can even use it at zero cost.
 
 ---
 
@@ -457,6 +481,6 @@ ClawRouter itself is free and MIT licensed. You pay only for the LLM API calls r
 
 **MIT License** · [BlockRun](https://blockrun.ai) — Agent-native AI infrastructure
 
-⭐ If ClawRouter powers your agents, consider starring the repo!
+⭐ If DanceRouter powers your agents, consider starring the repo!
 
 </div>

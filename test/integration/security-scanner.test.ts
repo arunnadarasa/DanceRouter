@@ -2,7 +2,7 @@
  * OpenClaw security scanner integration tests.
  *
  * Runs OpenClaw's skill-scanner (the same one that fires during plugin install)
- * against ClawRouter's built dist/ to catch regressions like process.env
+ * against DanceRouter's built dist/ to catch regressions like process.env
  * triggering env-harvesting warnings.
  *
  * The scanner is imported directly from the installed openclaw package.
@@ -51,14 +51,14 @@ function resolveOpenclawDist(): string {
   }
 }
 
-/** Resolve ClawRouter dist dir — relative to this file, fall back to Docker path. */
+/** Resolve DanceRouter dist dir — relative to this file, fall back to Docker path. */
 function resolveClawrouterDist(): string {
   const local = resolve(__dirname, "../../dist");
   try {
     readdirSync(local);
     return local;
   } catch {
-    return "/opt/clawrouter/dist";
+    return "/opt/dancerouter/dist";
   }
 }
 

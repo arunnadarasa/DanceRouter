@@ -3,7 +3,7 @@ set -e
 set -o pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PLUGIN_DIR="$HOME/.openclaw/extensions/clawrouter"
+PLUGIN_DIR="$HOME/.openclaw/extensions/dance-router"
 CONFIG_PATH="$HOME/.openclaw/openclaw.json"
 WALLET_FILE="$HOME/.openclaw/blockrun/wallet.key"
 WALLET_BACKUP=""
@@ -24,7 +24,7 @@ restore_previous_install() {
 
   if [ "$exit_code" -ne 0 ]; then
     echo ""
-    echo "✗ Reinstall failed. Restoring previous ClawRouter install..."
+    echo "✗ Reinstall failed. Restoring previous DanceRouter install..."
 
     if [ -d "$PLUGIN_DIR" ] && [ "$PLUGIN_DIR" != "$PLUGIN_BACKUP" ]; then
       rm -rf "$PLUGIN_DIR"
@@ -47,7 +47,7 @@ restore_previous_install() {
 run_dependency_install() {
   local plugin_dir="$1"
   local log_file
-  log_file="$(mktemp -t clawrouter-reinstall-npm.XXXXXX.log)"
+  log_file="$(mktemp -t dancerouter-reinstall-npm.XXXXXX.log)"
 
   if (cd "$plugin_dir" && npm install --omit=dev >"$log_file" 2>&1); then
     tail -1 "$log_file"
@@ -84,7 +84,7 @@ kill_port_processes() {
   fi
 }
 
-echo "🦞 ClawRouter Reinstall"
+echo "🦞 DanceRouter Reinstall"
 echo ""
 
 # 0. Back up wallet key BEFORE removing anything
@@ -108,7 +108,7 @@ echo ""
 # 0.5 Back up existing install for rollback
 echo "→ Backing up existing install..."
 if [ -d "$PLUGIN_DIR" ]; then
-  PLUGIN_BACKUP="$HOME/.openclaw/extensions/clawrouter.backup.$(date +%s)"
+  PLUGIN_BACKUP="$HOME/.openclaw/extensions/dance-router.backup.$(date +%s)"
   mv "$PLUGIN_DIR" "$PLUGIN_BACKUP"
   echo "  ✓ Plugin files staged at: $PLUGIN_BACKUP"
 else
@@ -116,7 +116,7 @@ else
 fi
 
 if [ -f "$CONFIG_PATH" ]; then
-  CONFIG_BACKUP="$CONFIG_PATH.clawrouter-reinstall.$(date +%s).bak"
+  CONFIG_BACKUP="$CONFIG_PATH.dancerouter-reinstall.$(date +%s).bak"
   cp "$CONFIG_PATH" "$CONFIG_BACKUP"
   echo "  ✓ Config backed up to: $CONFIG_BACKUP"
 fi
@@ -147,12 +147,15 @@ try {
   process.exit(0);
 }
 
-// Clean plugin entries
+// Clean plugin entries (fresh install of DanceRouter)
+if (c.plugins?.entries?.dancerouter) delete c.plugins.entries.dancerouter;
 if (c.plugins?.entries?.clawrouter) delete c.plugins.entries.clawrouter;
+if (c.plugins?.installs?.dancerouter) delete c.plugins.installs.dancerouter;
 if (c.plugins?.installs?.clawrouter) delete c.plugins.installs.clawrouter;
-// Clean plugins.allow (removes stale clawrouter reference)
+// Clean plugins.allow (removes stale plugin ids)
 if (Array.isArray(c.plugins?.allow)) {
-  c.plugins.allow = c.plugins.allow.filter(p => p !== 'clawrouter' && p !== '@blockrun/clawrouter');
+  const legacy = ['dancerouter', '@dancerouter/dance-router', 'clawrouter', '@blockrun/clawrouter'];
+  c.plugins.allow = c.plugins.allow.filter((p) => !legacy.includes(p));
 }
 // Remove deprecated model aliases from picker
 const deprecated = [
@@ -255,8 +258,8 @@ if (fs.existsSync(configPath)) {
 "
 
 # 6. Install plugin (config is ready, but no allow list yet to avoid validation error)
-echo "→ Installing ClawRouter..."
-openclaw plugins install @blockrun/clawrouter
+echo "→ Installing DanceRouter..."
+openclaw plugins install @blockrun/dance-router
 
 # 6.1. Verify installation (check dist/ files exist)
 echo "→ Verifying installation..."
@@ -265,7 +268,7 @@ if [ ! -f "$DIST_PATH" ]; then
   echo "  ⚠️  dist/ files missing, clearing npm cache and retrying..."
   npm cache clean --force 2>/dev/null || true
   rm -rf "$PLUGIN_DIR"
-  openclaw plugins install @blockrun/clawrouter
+  openclaw plugins install @blockrun/dance-router
 
   if [ ! -f "$DIST_PATH" ]; then
     echo "  ❌ Installation failed - dist/index.js still missing"
@@ -384,14 +387,14 @@ if (fs.existsSync(configPath)) {
   try {
     const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
-    // Ensure plugins.allow exists and includes clawrouter
+    // Ensure plugins.allow exists and includes dancerouter
     if (!config.plugins) config.plugins = {};
     if (!Array.isArray(config.plugins.allow)) {
       config.plugins.allow = [];
     }
-    if (!config.plugins.allow.includes('clawrouter') && !config.plugins.allow.includes('@blockrun/clawrouter')) {
-      config.plugins.allow.push('clawrouter');
-      console.log('  Added clawrouter to plugins.allow');
+    if (!config.plugins.allow.includes('dancerouter') && !config.plugins.allow.includes('@dancerouter/dance-router')) {
+      config.plugins.allow.push('dancerouter');
+      console.log('  Added dancerouter to plugins.allow');
     } else {
       console.log('  Plugin already in allow list');
     }
@@ -447,9 +450,9 @@ echo "  /imagegen --model dall-e-3 <prompt>          # DALL-E 3"
 echo "  /imagegen --model gpt-image <prompt>         # GPT Image 1"
 echo ""
 echo "CLI commands:"
-echo "  npx @blockrun/clawrouter report            # daily usage report"
-echo "  npx @blockrun/clawrouter report weekly      # weekly report"
-echo "  npx @blockrun/clawrouter report monthly     # monthly report"
-echo "  npx @blockrun/clawrouter doctor             # AI diagnostics"
+echo "  npx @dancerouter/dance-router report            # daily usage report"
+echo "  npx @dancerouter/dance-router report weekly      # weekly report"
+echo "  npx @dancerouter/dance-router report monthly     # monthly report"
+echo "  npx @dancerouter/dance-router doctor             # AI diagnostics"
 echo ""
-echo "To uninstall: bash ~/.openclaw/extensions/clawrouter/scripts/uninstall.sh"
+echo "To uninstall: bash ~/.openclaw/extensions/dancerouter/scripts/uninstall.sh"

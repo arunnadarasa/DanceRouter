@@ -1,6 +1,17 @@
 # Changelog
 
-All notable changes to ClawRouter.
+All notable changes to DanceRouter (fork of [ClawRouter](https://github.com/BlockRunAI/ClawRouter)).
+
+---
+
+## v0.13.0 — Mar 22, 2026
+
+- **Fork branding** — package `@dancerouter/dance-router`, CLI `dancerouter`, OpenClaw plugin id `dancerouter`
+- **User-agent and debug headers** — `dancerouter/*`, `x-dancerouter-*` (replacing `clawrouter` prefixes)
+- **Docs** — `docs/dance-ecosystem.md`, README “Works with” / “Upstream”, `NOTICE` attribution
+- **Skills** — `skills/dancerouter/SKILL.md` pointer; `skills/clawrouter` renamed to `skills/dancerouter`
+- **Disable env** — `DANCEROUTER_DISABLED` accepted alongside `CLAWROUTER_DISABLED`
+- **Scripts** — `scripts/uninstall.sh`, `reinstall.sh`, `update.sh` updated for `~/.openclaw/extensions/dancerouter`
 
 ---
 

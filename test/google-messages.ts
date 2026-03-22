@@ -2,7 +2,7 @@
  * Test for Google model message normalization.
  *
  * Tests that when a conversation starts with an assistant/model message,
- * ClawRouter prepends a placeholder user message for Google models.
+ * DanceRouter prepends a placeholder user message for Google models.
  *
  * Usage:
  *   npx tsx test/google-messages.ts
@@ -97,13 +97,13 @@ async function runTests() {
   // Generate an ephemeral test wallet key
   const testWalletKey = generatePrivateKey();
 
-  // Start ClawRouter proxy pointing to mock API
+  // Start DanceRouter proxy pointing to mock API
   const proxy = await startProxy({
     wallet: testWalletKey,
     apiBase: `http://127.0.0.1:${mockApi.port}`,
     port: 0,
     skipBalanceCheck: true,
-    onReady: (port) => console.log(`ClawRouter proxy started on port ${port}`),
+    onReady: (port) => console.log(`DanceRouter proxy started on port ${port}`),
   });
 
   // Helper to make requests

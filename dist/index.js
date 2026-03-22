@@ -44974,7 +44974,7 @@ var __dirname = dirname(__filename);
 var require2 = createRequire(import.meta.url);
 var pkg = require2(join3(__dirname, "..", "package.json"));
 var VERSION = pkg.version;
-var USER_AGENT = `clawrouter/${VERSION}`;
+var USER_AGENT = `dancerouter/${VERSION}`;
 
 // src/stats.ts
 var LOG_DIR2 = join4(homedir2(), ".openclaw", "blockrun", "logs");
@@ -45111,7 +45111,7 @@ async function getStats(days = 7) {
 function formatStatsAscii(stats) {
   const lines = [];
   lines.push("\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557");
-  lines.push(`\u2551          ClawRouter by BlockRun v${VERSION}`.padEnd(61) + "\u2551");
+  lines.push(`\u2551          DanceRouter by BlockRun v${VERSION}`.padEnd(61) + "\u2551");
   lines.push("\u2551                Usage Statistics                            \u2551");
   lines.push("\u2560\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563");
   lines.push(`\u2551  Period: ${stats.period.padEnd(49)}\u2551`);
@@ -45524,7 +45524,7 @@ var EmptyWalletError = class extends Error {
       `Options:`,
       `  1. Fund wallet: ${walletAddress}`,
       `  2. Use free model: /model free`,
-      `  3. Uninstall: bash ~/.openclaw/extensions/clawrouter/scripts/uninstall.sh`
+      `  3. Uninstall: bash ~/.openclaw/extensions/dancerouter/scripts/uninstall.sh`
     ].join("\n");
     super(msg);
     this.name = "EmptyWalletError";
@@ -45691,14 +45691,14 @@ async function loadSavedWallet() {
   try {
     const key = (await readTextFile(WALLET_FILE)).trim();
     if (key.startsWith("0x") && key.length === 66) {
-      console.log(`[ClawRouter] \u2713 Loaded existing wallet from ${WALLET_FILE}`);
+      console.log(`[DanceRouter] \u2713 Loaded existing wallet from ${WALLET_FILE}`);
       return key;
     }
-    console.error(`[ClawRouter] \u2717 CRITICAL: Wallet file exists but has invalid format!`);
-    console.error(`[ClawRouter]   File: ${WALLET_FILE}`);
-    console.error(`[ClawRouter]   Expected: 0x followed by 64 hex characters (66 chars total)`);
+    console.error(`[DanceRouter] \u2717 CRITICAL: Wallet file exists but has invalid format!`);
+    console.error(`[DanceRouter]   File: ${WALLET_FILE}`);
+    console.error(`[DanceRouter]   Expected: 0x followed by 64 hex characters (66 chars total)`);
     console.error(
-      `[ClawRouter]   To fix: restore your backup key or set BLOCKRUN_WALLET_KEY env var`
+      `[DanceRouter]   To fix: restore your backup key or set BLOCKRUN_WALLET_KEY env var`
     );
     throw new Error(
       `Wallet file at ${WALLET_FILE} is corrupted or has wrong format. Refusing to auto-generate new wallet to protect existing funds. Restore your backup key or set BLOCKRUN_WALLET_KEY environment variable.`
@@ -45709,7 +45709,7 @@ async function loadSavedWallet() {
         throw err;
       }
       console.error(
-        `[ClawRouter] \u2717 Failed to read wallet file: ${err instanceof Error ? err.message : String(err)}`
+        `[DanceRouter] \u2717 Failed to read wallet file: ${err instanceof Error ? err.message : String(err)}`
       );
       throw new Error(
         `Cannot read wallet file at ${WALLET_FILE}: ${err instanceof Error ? err.message : String(err)}. Refusing to auto-generate new wallet to protect existing funds. Fix file permissions or set BLOCKRUN_WALLET_KEY environment variable.`,
@@ -45725,11 +45725,11 @@ async function loadMnemonic() {
     if (mnemonic && isValidMnemonic(mnemonic)) {
       return mnemonic;
     }
-    console.warn(`[ClawRouter] \u26A0 Mnemonic file exists but has invalid format \u2014 ignoring`);
+    console.warn(`[DanceRouter] \u26A0 Mnemonic file exists but has invalid format \u2014 ignoring`);
     return void 0;
   } catch (err) {
     if (err.code !== "ENOENT") {
-      console.warn(`[ClawRouter] \u26A0 Cannot read mnemonic file \u2014 ignoring`);
+      console.warn(`[DanceRouter] \u26A0 Cannot read mnemonic file \u2014 ignoring`);
     }
   }
   return void 0;
@@ -45749,7 +45749,7 @@ Restore your EVM private key using one of:
   Windows:   set BLOCKRUN_WALLET_KEY=0x<your_key>
   Mac/Linux: export BLOCKRUN_WALLET_KEY=0x<your_key>
 
-Then run: npx @blockrun/clawrouter`
+Then run: npx @dancerouter/dance-router`
     );
   }
   const mnemonic = generateWalletMnemonic();
@@ -45762,7 +45762,7 @@ Then run: npx @blockrun/clawrouter`
     if (verification !== derived.evmPrivateKey) {
       throw new Error("Wallet file verification failed - content mismatch");
     }
-    console.log(`[ClawRouter] Wallet saved and verified at ${WALLET_FILE}`);
+    console.log(`[DanceRouter] Wallet saved and verified at ${WALLET_FILE}`);
   } catch (err) {
     throw new Error(
       `Failed to verify wallet file after creation: ${err instanceof Error ? err.message : String(err)}`,
@@ -45774,25 +45774,25 @@ Then run: npx @blockrun/clawrouter`
     solanaAddress = await getSolanaAddress(derived.solanaPrivateKeyBytes);
   } catch {
   }
-  console.log(`[ClawRouter]`);
-  console.log(`[ClawRouter] \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550`);
-  console.log(`[ClawRouter]   NEW WALLET GENERATED \u2014 BACK UP YOUR KEY NOW`);
-  console.log(`[ClawRouter] \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550`);
-  console.log(`[ClawRouter]   EVM Address    : ${derived.evmAddress}`);
+  console.log(`[DanceRouter]`);
+  console.log(`[DanceRouter] \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550`);
+  console.log(`[DanceRouter]   NEW WALLET GENERATED \u2014 BACK UP YOUR KEY NOW`);
+  console.log(`[DanceRouter] \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550`);
+  console.log(`[DanceRouter]   EVM Address    : ${derived.evmAddress}`);
   if (solanaAddress) {
-    console.log(`[ClawRouter]   Solana Address : ${solanaAddress}`);
+    console.log(`[DanceRouter]   Solana Address : ${solanaAddress}`);
   }
-  console.log(`[ClawRouter]   Key file       : ${WALLET_FILE}`);
-  console.log(`[ClawRouter]   Mnemonic       : ${MNEMONIC_FILE}`);
-  console.log(`[ClawRouter]`);
-  console.log(`[ClawRouter]   Both EVM (Base) and Solana wallets are ready.`);
-  console.log(`[ClawRouter]   To back up, run in OpenClaw:`);
-  console.log(`[ClawRouter]     /wallet export`);
-  console.log(`[ClawRouter]`);
-  console.log(`[ClawRouter]   To restore on another machine:`);
-  console.log(`[ClawRouter]     export BLOCKRUN_WALLET_KEY=<your_key>`);
-  console.log(`[ClawRouter] \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550`);
-  console.log(`[ClawRouter]`);
+  console.log(`[DanceRouter]   Key file       : ${WALLET_FILE}`);
+  console.log(`[DanceRouter]   Mnemonic       : ${MNEMONIC_FILE}`);
+  console.log(`[DanceRouter]`);
+  console.log(`[DanceRouter]   Both EVM (Base) and Solana wallets are ready.`);
+  console.log(`[DanceRouter]   To back up, run in OpenClaw:`);
+  console.log(`[DanceRouter]     /wallet export`);
+  console.log(`[DanceRouter]`);
+  console.log(`[DanceRouter]   To restore on another machine:`);
+  console.log(`[DanceRouter]     export BLOCKRUN_WALLET_KEY=<your_key>`);
+  console.log(`[DanceRouter] \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550`);
+  console.log(`[DanceRouter]`);
   return {
     key: derived.evmPrivateKey,
     address: derived.evmAddress,
@@ -45850,15 +45850,15 @@ async function setupSolana() {
   const savedKey = await loadSavedWallet();
   if (!savedKey) {
     throw new Error(
-      "No EVM wallet found. Run ClawRouter first to generate a wallet before setting up Solana."
+      "No EVM wallet found. Run DanceRouter first to generate a wallet before setting up Solana."
     );
   }
   const mnemonic = generateWalletMnemonic();
   const solanaKeyBytes = deriveSolanaKeyBytes(mnemonic);
   await saveMnemonic(mnemonic);
-  console.log(`[ClawRouter] Solana wallet set up successfully.`);
-  console.log(`[ClawRouter] Mnemonic saved to ${MNEMONIC_FILE}`);
-  console.log(`[ClawRouter] Existing EVM wallet unchanged.`);
+  console.log(`[DanceRouter] Solana wallet set up successfully.`);
+  console.log(`[DanceRouter] Mnemonic saved to ${MNEMONIC_FILE}`);
+  console.log(`[DanceRouter] Existing EVM wallet unchanged.`);
   return { mnemonic, solanaPrivateKeyBytes: solanaKeyBytes };
 }
 async function savePaymentChain(chain3) {
@@ -46842,7 +46842,7 @@ function hashRequestContent(lastUserContent, toolCallNames) {
 }
 
 // src/updater.ts
-var NPM_REGISTRY = "https://registry.npmjs.org/@blockrun/clawrouter/latest";
+var NPM_REGISTRY = "https://registry.npmjs.org/@blockrun/dancerouter/latest";
 var CHECK_TIMEOUT_MS = 5e3;
 function compareSemver(a, b) {
   const pa = a.split(".").map(Number);
@@ -46868,8 +46868,8 @@ async function checkForUpdates() {
     if (!latest) return;
     if (compareSemver(latest, VERSION) > 0) {
       console.log("");
-      console.log(`\x1B[33m\u2B06\uFE0F  ClawRouter ${latest} available (you have ${VERSION})\x1B[0m`);
-      console.log(`   Run: \x1B[36mnpx @blockrun/clawrouter@latest\x1B[0m`);
+      console.log(`\x1B[33m\u2B06\uFE0F  DanceRouter ${latest} available (you have ${VERSION})\x1B[0m`);
+      console.log(`   Run: \x1B[36mnpx @dancerouter/dance-router@latest\x1B[0m`);
       console.log("");
     }
   } catch {
@@ -47195,13 +47195,13 @@ function transformPaymentError(errorBody) {
             error: {
               message: "Payment signature invalid. This may be a temporary issue.",
               type: "invalid_payload",
-              help: "Try again. If this persists, reinstall ClawRouter: curl -fsSL https://blockrun.ai/ClawRouter-update | bash"
+              help: "Try again. If this persists, reinstall DanceRouter: curl -fsSL https://blockrun.ai/ClawRouter-update | bash"
             }
           });
         }
         if (innerJson.invalidReason === "transaction_simulation_failed") {
           console.error(
-            `[ClawRouter] Solana transaction simulation failed: ${innerJson.invalidMessage || "unknown"}`
+            `[DanceRouter] Solana transaction simulation failed: ${innerJson.invalidMessage || "unknown"}`
           );
           return JSON.stringify({
             error: {
@@ -47228,7 +47228,7 @@ function transformPaymentError(errorBody) {
         });
       }
       if (debugLower.includes("transaction_simulation_failed") || debugLower.includes("simulation")) {
-        console.error(`[ClawRouter] Solana transaction simulation failed: ${parsed.debug}`);
+        console.error(`[DanceRouter] Solana transaction simulation failed: ${parsed.debug}`);
         return JSON.stringify({
           error: {
             message: "Solana payment simulation failed. Retrying with a different model.",
@@ -47242,7 +47242,7 @@ function transformPaymentError(errorBody) {
           error: {
             message: "Solana payment signature invalid.",
             type: "invalid_payload",
-            help: "Try again. If this persists, reinstall ClawRouter: curl -fsSL https://blockrun.ai/ClawRouter-update | bash"
+            help: "Try again. If this persists, reinstall DanceRouter: curl -fsSL https://blockrun.ai/ClawRouter-update | bash"
           }
         });
       }
@@ -47256,7 +47256,7 @@ function transformPaymentError(errorBody) {
         });
       }
       console.error(
-        `[ClawRouter] Solana payment verification failed: ${parsed.debug} payer=${wallet}`
+        `[DanceRouter] Solana payment verification failed: ${parsed.debug} payer=${wallet}`
       );
       return JSON.stringify({
         error: {
@@ -47328,11 +47328,11 @@ function isRateLimited(modelId) {
 }
 function markRateLimited(modelId) {
   rateLimitedModels.set(modelId, Date.now());
-  console.log(`[ClawRouter] Model ${modelId} rate-limited, will deprioritize for 60s`);
+  console.log(`[DanceRouter] Model ${modelId} rate-limited, will deprioritize for 60s`);
 }
 function markOverloaded(modelId) {
   overloadedModels.set(modelId, Date.now());
-  console.log(`[ClawRouter] Model ${modelId} overloaded, will deprioritize for 15s`);
+  console.log(`[DanceRouter] Model ${modelId} overloaded, will deprioritize for 15s`);
 }
 function isOverloaded(modelId) {
   const hitTime = overloadedModels.get(modelId);
@@ -47361,7 +47361,7 @@ function canWrite(res) {
 function safeWrite(res, data) {
   if (!canWrite(res)) {
     const bytes = typeof data === "string" ? Buffer.byteLength(data) : data.length;
-    console.warn(`[ClawRouter] safeWrite: socket not writable, dropping ${bytes} bytes`);
+    console.warn(`[DanceRouter] safeWrite: socket not writable, dropping ${bytes} bytes`);
     return false;
   }
   return res.write(data);
@@ -47657,7 +47657,7 @@ function truncateMessages(messages) {
   const truncatedConversation = conversationMsgs.slice(-maxConversation);
   const result = [...systemMsgs, ...truncatedConversation];
   console.log(
-    `[ClawRouter] Truncated messages: ${messages.length} \u2192 ${result.length} (kept ${systemMsgs.length} system + ${truncatedConversation.length} recent)`
+    `[DanceRouter] Truncated messages: ${messages.length} \u2192 ${result.length} (kept ${systemMsgs.length} system + ${truncatedConversation.length} recent)`
   );
   return {
     messages: result,
@@ -47749,7 +47749,7 @@ async function proxyPartnerRequest(req, res, apiBase, payFetch, getActualPayment
   }
   if (!headers["content-type"]) headers["content-type"] = "application/json";
   headers["user-agent"] = USER_AGENT;
-  console.log(`[ClawRouter] Partner request: ${req.method} ${req.url}`);
+  console.log(`[DanceRouter] Partner request: ${req.method} ${req.url}`);
   const upstream = await payFetch(upstreamUrl, {
     method: req.method ?? "POST",
     headers,
@@ -47769,7 +47769,7 @@ async function proxyPartnerRequest(req, res, apiBase, payFetch, getActualPayment
   }
   res.end();
   const latencyMs = Date.now() - startTime;
-  console.log(`[ClawRouter] Partner response: ${upstream.status} (${latencyMs}ms)`);
+  console.log(`[DanceRouter] Partner response: ${upstream.status} (${latencyMs}ms)`);
   const partnerCost = getActualPaymentUsd();
   logUsage({
     timestamp: (/* @__PURE__ */ new Date()).toISOString(),
@@ -47835,14 +47835,14 @@ async function startProxy(options) {
   const apiBase = options.apiBase ?? (paymentChain === "solana" && solanaPrivateKeyBytes ? BLOCKRUN_SOLANA_API : BLOCKRUN_API);
   if (paymentChain === "solana" && !solanaPrivateKeyBytes) {
     console.warn(
-      `[ClawRouter] \u26A0 Payment chain is Solana but no mnemonic found \u2014 falling back to Base (EVM).`
+      `[DanceRouter] \u26A0 Payment chain is Solana but no mnemonic found \u2014 falling back to Base (EVM).`
     );
     console.warn(
-      `[ClawRouter]   To fix: run "npx @blockrun/clawrouter wallet recover" if your mnemonic exists,`
+      `[DanceRouter]   To fix: run "npx @dancerouter/dance-router wallet recover" if your mnemonic exists,`
     );
-    console.warn(`[ClawRouter]   or run "npx @blockrun/clawrouter chain base" to switch to EVM.`);
+    console.warn(`[DanceRouter]   or run "npx @dancerouter/dance-router chain base" to switch to EVM.`);
   } else if (paymentChain === "solana") {
-    console.log(`[ClawRouter] Payment chain: Solana (${BLOCKRUN_SOLANA_API})`);
+    console.log(`[DanceRouter] Payment chain: Solana (${BLOCKRUN_SOLANA_API})`);
   }
   const listenPort = options.port ?? getProxyPort();
   const existingProxy = await checkExistingProxy(listenPort);
@@ -47851,7 +47851,7 @@ async function startProxy(options) {
     const baseUrl2 = `http://127.0.0.1:${listenPort}`;
     if (existingProxy.wallet !== account2.address) {
       console.warn(
-        `[ClawRouter] Existing proxy on port ${listenPort} uses wallet ${existingProxy.wallet}, but current config uses ${account2.address}. Reusing existing proxy.`
+        `[DanceRouter] Existing proxy on port ${listenPort} uses wallet ${existingProxy.wallet}, but current config uses ${account2.address}. Reusing existing proxy.`
       );
     }
     if (existingProxy.paymentChain) {
@@ -47862,7 +47862,7 @@ async function startProxy(options) {
       }
     } else if (paymentChain !== "base") {
       console.warn(
-        `[ClawRouter] Existing proxy on port ${listenPort} does not report paymentChain (pre-v0.11 instance). Assuming Base.`
+        `[DanceRouter] Existing proxy on port ${listenPort} does not report paymentChain (pre-v0.11 instance). Assuming Base.`
       );
       throw new Error(
         `Existing proxy on port ${listenPort} is a pre-v0.11 instance (assumed Base) but ${paymentChain} was requested. Stop the existing proxy first or use a different port.`
@@ -47904,7 +47904,7 @@ async function startProxy(options) {
     const solanaSigner = await createKeyPairSignerFromPrivateKeyBytes2(solanaPrivateKeyBytes);
     solanaAddress = solanaSigner.address;
     registerExactSvmScheme2(x402, { signer: solanaSigner });
-    console.log(`[ClawRouter] Solana wallet: ${solanaAddress}`);
+    console.log(`[DanceRouter] Solana wallet: ${solanaAddress}`);
   }
   x402.onAfterPaymentCreation(async (context) => {
     const network = context.selectedRequirements.network;
@@ -47913,7 +47913,7 @@ async function startProxy(options) {
     const amountUsd = amountMicros / 1e6;
     const store = paymentStore.getStore();
     if (store) store.amountUsd = amountUsd;
-    console.log(`[ClawRouter] Payment signed on ${chain3} (${network}) \u2014 $${amountUsd.toFixed(6)}`);
+    console.log(`[DanceRouter] Payment signed on ${chain3} (${network}) \u2014 $${amountUsd.toFixed(6)}`);
   });
   const payFetch = createPayFetchWithPreAuth(fetch, x402, void 0, {
     skipPreAuth: paymentChain === "solana"
@@ -47941,19 +47941,19 @@ async function startProxy(options) {
   const server = createServer((req, res) => {
     paymentStore.run({ amountUsd: 0 }, async () => {
       req.on("error", (err) => {
-        console.error(`[ClawRouter] Request stream error: ${err.message}`);
+        console.error(`[DanceRouter] Request stream error: ${err.message}`);
       });
       res.on("error", (err) => {
-        console.error(`[ClawRouter] Response stream error: ${err.message}`);
+        console.error(`[DanceRouter] Response stream error: ${err.message}`);
       });
       finished(res, (err) => {
         if (err && err.code !== "ERR_STREAM_DESTROYED") {
-          console.error(`[ClawRouter] Response finished with error: ${err.message}`);
+          console.error(`[DanceRouter] Response finished with error: ${err.message}`);
         }
       });
       finished(req, (err) => {
         if (err && err.code !== "ERR_STREAM_DESTROYED") {
-          console.error(`[ClawRouter] Request finished with error: ${err.message}`);
+          console.error(`[DanceRouter] Request finished with error: ${err.message}`);
         }
       });
       if (req.url === "/health" || req.url?.startsWith("/health?")) {
@@ -48118,7 +48118,7 @@ async function startProxy(options) {
                 const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
                 await writeFile2(join8(IMAGE_DIR, filename), Buffer.from(b64, "base64"));
                 img.url = `http://localhost:${port2}/images/${filename}`;
-                console.log(`[ClawRouter] Image saved \u2192 ${img.url}`);
+                console.log(`[DanceRouter] Image saved \u2192 ${img.url}`);
               } else if (img.url?.startsWith("https://") || img.url?.startsWith("http://")) {
                 try {
                   const imgResp = await fetch(img.url);
@@ -48129,11 +48129,11 @@ async function startProxy(options) {
                     const buf = Buffer.from(await imgResp.arrayBuffer());
                     await writeFile2(join8(IMAGE_DIR, filename), buf);
                     img.url = `http://localhost:${port2}/images/${filename}`;
-                    console.log(`[ClawRouter] Image downloaded & saved \u2192 ${img.url}`);
+                    console.log(`[DanceRouter] Image downloaded & saved \u2192 ${img.url}`);
                   }
                 } catch (downloadErr) {
                   console.warn(
-                    `[ClawRouter] Failed to download image, using original URL: ${downloadErr instanceof Error ? downloadErr.message : String(downloadErr)}`
+                    `[DanceRouter] Failed to download image, using original URL: ${downloadErr instanceof Error ? downloadErr.message : String(downloadErr)}`
                   );
                 }
               }
@@ -48154,7 +48154,7 @@ async function startProxy(options) {
           res.end(JSON.stringify(result));
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
-          console.error(`[ClawRouter] Image generation error: ${msg}`);
+          console.error(`[DanceRouter] Image generation error: ${msg}`);
           if (!res.headersSent) {
             res.writeHead(502, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ error: "Image generation failed", details: msg }));
@@ -48186,11 +48186,11 @@ async function startProxy(options) {
               const buf = Buffer.from(await imgResp.arrayBuffer());
               parsed[field] = `data:${contentType};base64,${buf.toString("base64")}`;
               console.log(
-                `[ClawRouter] img2img: downloaded ${field} URL \u2192 data URI (${buf.length} bytes)`
+                `[DanceRouter] img2img: downloaded ${field} URL \u2192 data URI (${buf.length} bytes)`
               );
             } else {
               parsed[field] = readImageFileAsDataUri(val);
-              console.log(`[ClawRouter] img2img: read ${field} file \u2192 data URI`);
+              console.log(`[DanceRouter] img2img: read ${field} file \u2192 data URI`);
             }
           }
           if (!parsed.model) parsed.model = "openai/gpt-image-1";
@@ -48234,7 +48234,7 @@ async function startProxy(options) {
                 const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
                 await writeFile2(join8(IMAGE_DIR, filename), Buffer.from(b64, "base64"));
                 img.url = `http://localhost:${port2}/images/${filename}`;
-                console.log(`[ClawRouter] Image saved \u2192 ${img.url}`);
+                console.log(`[DanceRouter] Image saved \u2192 ${img.url}`);
               } else if (img.url?.startsWith("https://") || img.url?.startsWith("http://")) {
                 try {
                   const imgResp = await fetch(img.url);
@@ -48245,11 +48245,11 @@ async function startProxy(options) {
                     const buf = Buffer.from(await imgResp.arrayBuffer());
                     await writeFile2(join8(IMAGE_DIR, filename), buf);
                     img.url = `http://localhost:${port2}/images/${filename}`;
-                    console.log(`[ClawRouter] Image downloaded & saved \u2192 ${img.url}`);
+                    console.log(`[DanceRouter] Image downloaded & saved \u2192 ${img.url}`);
                   }
                 } catch (downloadErr) {
                   console.warn(
-                    `[ClawRouter] Failed to download image, using original URL: ${downloadErr instanceof Error ? downloadErr.message : String(downloadErr)}`
+                    `[DanceRouter] Failed to download image, using original URL: ${downloadErr instanceof Error ? downloadErr.message : String(downloadErr)}`
                   );
                 }
               }
@@ -48270,7 +48270,7 @@ async function startProxy(options) {
           res.end(JSON.stringify(result));
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
-          console.error(`[ClawRouter] Image editing error: ${msg}`);
+          console.error(`[DanceRouter] Image editing error: ${msg}`);
           if (!res.headersSent) {
             res.writeHead(502, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ error: "Image editing failed", details: msg }));
@@ -48343,7 +48343,7 @@ async function startProxy(options) {
         if (err.code === "EADDRINUSE") {
           const existingProxy2 = await checkExistingProxy(listenPort);
           if (existingProxy2) {
-            console.log(`[ClawRouter] Existing proxy detected on port ${listenPort}, reusing`);
+            console.log(`[DanceRouter] Existing proxy detected on port ${listenPort}, reusing`);
             rejectAttempt({
               code: "REUSE_EXISTING",
               wallet: existingProxy2.wallet,
@@ -48353,13 +48353,13 @@ async function startProxy(options) {
           }
           if (attempt < PORT_RETRY_ATTEMPTS) {
             console.log(
-              `[ClawRouter] Port ${listenPort} in TIME_WAIT, retrying in ${PORT_RETRY_DELAY_MS}ms (attempt ${attempt}/${PORT_RETRY_ATTEMPTS})`
+              `[DanceRouter] Port ${listenPort} in TIME_WAIT, retrying in ${PORT_RETRY_DELAY_MS}ms (attempt ${attempt}/${PORT_RETRY_ATTEMPTS})`
             );
             rejectAttempt({ code: "RETRY", attempt });
             return;
           }
           console.error(
-            `[ClawRouter] Port ${listenPort} still in use after ${PORT_RETRY_ATTEMPTS} attempts`
+            `[DanceRouter] Port ${listenPort} still in use after ${PORT_RETRY_ATTEMPTS} attempts`
           );
           rejectAttempt(err);
           return;
@@ -48415,11 +48415,11 @@ async function startProxy(options) {
   options.onReady?.(port);
   checkForUpdates();
   server.on("error", (err) => {
-    console.error(`[ClawRouter] Server runtime error: ${err.message}`);
+    console.error(`[DanceRouter] Server runtime error: ${err.message}`);
     options.onError?.(err);
   });
   server.on("clientError", (err, socket) => {
-    console.error(`[ClawRouter] Client error: ${err.message}`);
+    console.error(`[DanceRouter] Client error: ${err.message}`);
     if (socket.writable && !socket.destroyed) {
       socket.end("HTTP/1.1 400 Bad Request\r\n\r\n");
     }
@@ -48428,13 +48428,13 @@ async function startProxy(options) {
     connections.add(socket);
     socket.setTimeout(3e5);
     socket.on("timeout", () => {
-      console.error(`[ClawRouter] Socket timeout, destroying connection`);
+      console.error(`[DanceRouter] Socket timeout, destroying connection`);
       socket.destroy();
     });
     socket.on("end", () => {
     });
     socket.on("error", (err) => {
-      console.error(`[ClawRouter] Socket error: ${err.message}`);
+      console.error(`[DanceRouter] Socket error: ${err.message}`);
     });
     socket.on("close", () => {
       connections.delete(socket);
@@ -48448,7 +48448,7 @@ async function startProxy(options) {
     balanceMonitor,
     close: () => new Promise((res, rej) => {
       const timeout = setTimeout(() => {
-        rej(new Error("[ClawRouter] Close timeout after 4s"));
+        rej(new Error("[DanceRouter] Close timeout after 4s"));
       }, 4e3);
       sessionStore.close();
       for (const socket of connections) {
@@ -48554,7 +48554,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
   }
   let body = Buffer.concat(bodyChunks);
   const originalContextSizeKB = Math.ceil(body.length / 1024);
-  const debugMode = req.headers["x-clawrouter-debug"] !== "false";
+  const debugMode = req.headers["x-dancerouter-debug"] !== "false";
   let routingDecision;
   let hasTools = false;
   let hasVision = false;
@@ -48600,7 +48600,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             parsed.messages = messages;
             bodyModified = true;
             console.log(
-              `[ClawRouter] Injected session journal (${journalText.length} chars) for session ${sessionId.slice(0, 8)}...`
+              `[DanceRouter] Injected session journal (${journalText.length} chars) for session ${sessionId.slice(0, 8)}...`
             );
           }
         }
@@ -48635,7 +48635,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
         const sessLine = sess ? `Session: ${sessionId.slice(0, 8)}... \u2192 pinned: ${sess.model} (${sess.requestCount} requests)` : sessionId ? `Session: ${sessionId.slice(0, 8)}... \u2192 no pinned model` : "Session: none";
         const { simpleMedium, mediumComplex, complexReasoning } = DEFAULT_ROUTING_CONFIG.scoring.tierBoundaries;
         const debugText = [
-          "ClawRouter Debug",
+          "DanceRouter Debug",
           "",
           `Profile: ${debugProfile} | Tier: ${debugRouting.tier} | Model: ${debugRouting.model}`,
           `Confidence: ${debugRouting.confidence.toFixed(2)} | Cost: $${debugRouting.costEstimate.toFixed(4)} | Savings: ${(debugRouting.savings * 100).toFixed(0)}%`,
@@ -48654,7 +48654,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           id: completionId,
           object: "chat.completion",
           created: timestamp,
-          model: "clawrouter/debug",
+          model: "dancerouter/debug",
           choices: [
             {
               index: 0,
@@ -48674,7 +48674,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             id: completionId,
             object: "chat.completion.chunk",
             created: timestamp,
-            model: "clawrouter/debug",
+            model: "dancerouter/debug",
             choices: [
               {
                 index: 0,
@@ -48687,7 +48687,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             id: completionId,
             object: "chat.completion.chunk",
             created: timestamp,
-            model: "clawrouter/debug",
+            model: "dancerouter/debug",
             choices: [{ index: 0, delta: {}, finish_reason: "stop" }]
           };
           res.write(`data: ${JSON.stringify(sseChunk)}
@@ -48702,7 +48702,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           res.writeHead(200, { "Content-Type": "application/json" });
           res.end(JSON.stringify(syntheticResponse));
         }
-        console.log(`[ClawRouter] /debug command \u2192 ${debugRouting.tier} | ${debugRouting.model}`);
+        console.log(`[DanceRouter] /debug command \u2192 ${debugRouting.tier} | ${debugRouting.model}`);
         return;
       }
       if (lastContent.startsWith("/imagegen")) {
@@ -48763,12 +48763,12 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               Connection: "keep-alive"
             });
             res.write(
-              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "clawrouter/image", choices: [{ index: 0, delta: { role: "assistant", content: errorText }, finish_reason: null }] })}
+              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "dancerouter/image", choices: [{ index: 0, delta: { role: "assistant", content: errorText }, finish_reason: null }] })}
 
 `
             );
             res.write(
-              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "clawrouter/image", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}
+              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "dancerouter/image", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}
 
 `
             );
@@ -48781,7 +48781,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
                 id: completionId,
                 object: "chat.completion",
                 created: timestamp,
-                model: "clawrouter/image",
+                model: "dancerouter/image",
                 choices: [
                   {
                     index: 0,
@@ -48793,11 +48793,11 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               })
             );
           }
-          console.log(`[ClawRouter] /imagegen command \u2192 showing usage help`);
+          console.log(`[DanceRouter] /imagegen command \u2192 showing usage help`);
           return;
         }
         console.log(
-          `[ClawRouter] /imagegen command \u2192 ${imageModel} (${imageSize}): ${imagePrompt.slice(0, 80)}...`
+          `[DanceRouter] /imagegen command \u2192 ${imageModel} (${imageSize}): ${imagePrompt.slice(0, 80)}...`
         );
         try {
           const imageUpstreamUrl = `${apiBase}/v1/images/generations`;
@@ -48817,7 +48817,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           if (!imageResponse.ok || imageResult.error) {
             const errMsg = typeof imageResult.error === "string" ? imageResult.error : imageResult.error?.message ?? `HTTP ${imageResponse.status}`;
             responseText = `Image generation failed: ${errMsg}`;
-            console.log(`[ClawRouter] /imagegen error: ${errMsg}`);
+            console.log(`[DanceRouter] /imagegen error: ${errMsg}`);
           } else {
             const images = imageResult.data ?? [];
             if (images.length === 0) {
@@ -48832,7 +48832,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
                       lines.push(hostedUrl);
                     } catch (uploadErr) {
                       console.error(
-                        `[ClawRouter] /imagegen: failed to upload data URI: ${uploadErr instanceof Error ? uploadErr.message : String(uploadErr)}`
+                        `[DanceRouter] /imagegen: failed to upload data URI: ${uploadErr instanceof Error ? uploadErr.message : String(uploadErr)}`
                       );
                       lines.push(
                         "Image generated but upload failed. Try again or use --model dall-e-3."
@@ -48847,7 +48847,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               lines.push("", `Model: ${imageModel} | Size: ${imageSize}`);
               responseText = lines.join("\n");
             }
-            console.log(`[ClawRouter] /imagegen success: ${images.length} image(s) generated`);
+            console.log(`[DanceRouter] /imagegen success: ${images.length} image(s) generated`);
             const imagegenActualCost = paymentStore.getStore()?.amountUsd ?? estimateImageCost(imageModel, imageSize, 1);
             logUsage({
               timestamp: (/* @__PURE__ */ new Date()).toISOString(),
@@ -48869,12 +48869,12 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               Connection: "keep-alive"
             });
             res.write(
-              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "clawrouter/image", choices: [{ index: 0, delta: { role: "assistant", content: responseText }, finish_reason: null }] })}
+              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "dancerouter/image", choices: [{ index: 0, delta: { role: "assistant", content: responseText }, finish_reason: null }] })}
 
 `
             );
             res.write(
-              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "clawrouter/image", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}
+              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "dancerouter/image", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}
 
 `
             );
@@ -48887,7 +48887,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
                 id: completionId,
                 object: "chat.completion",
                 created: timestamp,
-                model: "clawrouter/image",
+                model: "dancerouter/image",
                 choices: [
                   {
                     index: 0,
@@ -48901,7 +48901,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           }
         } catch (err) {
           const errMsg = err instanceof Error ? err.message : String(err);
-          console.error(`[ClawRouter] /imagegen error: ${errMsg}`);
+          console.error(`[DanceRouter] /imagegen error: ${errMsg}`);
           if (!res.headersSent) {
             res.writeHead(500, { "Content-Type": "application/json" });
             res.end(
@@ -48972,12 +48972,12 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               Connection: "keep-alive"
             });
             res.write(
-              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "clawrouter/img2img", choices: [{ index: 0, delta: { role: "assistant", content: text }, finish_reason: null }] })}
+              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "dancerouter/img2img", choices: [{ index: 0, delta: { role: "assistant", content: text }, finish_reason: null }] })}
 
 `
             );
             res.write(
-              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "clawrouter/img2img", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}
+              `data: ${JSON.stringify({ id: completionId, object: "chat.completion.chunk", created: timestamp, model: "dancerouter/img2img", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}
 
 `
             );
@@ -48990,7 +48990,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
                 id: completionId,
                 object: "chat.completion",
                 created: timestamp,
-                model: "clawrouter/img2img",
+                model: "dancerouter/img2img",
                 choices: [
                   {
                     index: 0,
@@ -49018,7 +49018,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           return;
         }
         console.log(
-          `[ClawRouter] /img2img \u2192 ${img2imgModel} (${img2imgSize}): ${img2imgPrompt.slice(0, 80)}`
+          `[DanceRouter] /img2img \u2192 ${img2imgModel} (${img2imgSize}): ${img2imgPrompt.slice(0, 80)}`
         );
         try {
           const img2imgBody = JSON.stringify({
@@ -49039,7 +49039,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           if (!img2imgResponse.ok || img2imgResult.error) {
             const errMsg = typeof img2imgResult.error === "string" ? img2imgResult.error : img2imgResult.error?.message ?? `HTTP ${img2imgResponse.status}`;
             responseText = `Image editing failed: ${errMsg}`;
-            console.log(`[ClawRouter] /img2img error: ${errMsg}`);
+            console.log(`[DanceRouter] /img2img error: ${errMsg}`);
           } else {
             const images = img2imgResult.data ?? [];
             if (images.length === 0) {
@@ -49054,7 +49054,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
                       lines.push(hostedUrl);
                     } catch (uploadErr) {
                       console.error(
-                        `[ClawRouter] /img2img: failed to upload data URI: ${uploadErr instanceof Error ? uploadErr.message : String(uploadErr)}`
+                        `[DanceRouter] /img2img: failed to upload data URI: ${uploadErr instanceof Error ? uploadErr.message : String(uploadErr)}`
                       );
                       lines.push("Image edited but upload failed. Try again.");
                     }
@@ -49067,7 +49067,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               lines.push("", `Model: ${img2imgModel} | Size: ${img2imgSize}`);
               responseText = lines.join("\n");
             }
-            console.log(`[ClawRouter] /img2img success: ${images.length} image(s)`);
+            console.log(`[DanceRouter] /img2img success: ${images.length} image(s)`);
             const img2imgActualCost2 = paymentStore.getStore()?.amountUsd ?? estimateImageCost(img2imgModel, img2imgSize, 1);
             logUsage({
               timestamp: (/* @__PURE__ */ new Date()).toISOString(),
@@ -49083,7 +49083,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           sendImg2ImgText(responseText);
         } catch (err) {
           const errMsg = err instanceof Error ? err.message : String(err);
-          console.error(`[ClawRouter] /img2img error: ${errMsg}`);
+          console.error(`[DanceRouter] /img2img error: ${errMsg}`);
           if (!res.headersSent) {
             res.writeHead(500, { "Content-Type": "application/json" });
             res.end(
@@ -49108,7 +49108,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
         routingProfile = profileName;
       }
       console.log(
-        `[ClawRouter] Received model: "${parsed.model}" -> normalized: "${normalizedModel}"${wasAlias ? ` -> alias: "${resolvedModel}"` : ""}${routingProfile ? `, profile: ${routingProfile}` : ""}`
+        `[DanceRouter] Received model: "${parsed.model}" -> normalized: "${normalizedModel}"${wasAlias ? ` -> alias: "${resolvedModel}"` : ""}${routingProfile ? `, profile: ${routingProfile}` : ""}`
       );
       if (!isRoutingProfile) {
         if (parsed.model !== resolvedModel) {
@@ -49120,7 +49120,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       if (isRoutingProfile) {
         if (routingProfile === "free") {
           const freeModel = "nvidia/gpt-oss-120b";
-          console.log(`[ClawRouter] Free profile - using ${freeModel} directly`);
+          console.log(`[DanceRouter] Free profile - using ${freeModel} directly`);
           parsed.model = freeModel;
           modelId = freeModel;
           bodyModified = true;
@@ -49151,7 +49151,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           const tools = parsed.tools;
           hasTools = Array.isArray(tools) && tools.length > 0;
           if (hasTools && tools) {
-            console.log(`[ClawRouter] Tools detected (${tools.length}), forcing agentic tiers`);
+            console.log(`[DanceRouter] Tools detected (${tools.length}), forcing agentic tiers`);
           }
           hasVision = parsedMessages.some((m) => {
             if (Array.isArray(m.content)) {
@@ -49160,7 +49160,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             return false;
           });
           if (hasVision) {
-            console.log(`[ClawRouter] Vision content detected, filtering to vision-capable models`);
+            console.log(`[DanceRouter] Vision content detected, filtering to vision-capable models`);
           }
           routingDecision = route(prompt, systemPrompt, maxTokens, {
             ...routerOpts,
@@ -49169,7 +49169,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           });
           if (hasTools && routingDecision.tier === "SIMPLE") {
             console.log(
-              `[ClawRouter] SIMPLE+tools: keeping agentic model ${routingDecision.model} (tools need reliable function-call support)`
+              `[DanceRouter] SIMPLE+tools: keeping agentic model ${routingDecision.model} (tools need reliable function-call support)`
             );
           }
           if (existingSession) {
@@ -49183,7 +49183,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             const newRank = tierRank[routingDecision.tier] ?? 0;
             if (newRank > existingRank) {
               console.log(
-                `[ClawRouter] Session ${effectiveSessionId?.slice(0, 8)}... upgrading: ${existingSession.tier} \u2192 ${routingDecision.tier} (${routingDecision.model})`
+                `[DanceRouter] Session ${effectiveSessionId?.slice(0, 8)}... upgrading: ${existingSession.tier} \u2192 ${routingDecision.tier} (${routingDecision.model})`
               );
               parsed.model = routingDecision.model;
               modelId = routingDecision.model;
@@ -49197,7 +49197,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               }
             } else if (routingDecision.tier === "SIMPLE") {
               console.log(
-                `[ClawRouter] Session ${effectiveSessionId?.slice(0, 8)}... SIMPLE follow-up, using cheap model: ${routingDecision.model} (bypassing pinned ${existingSession.tier})`
+                `[DanceRouter] Session ${effectiveSessionId?.slice(0, 8)}... SIMPLE follow-up, using cheap model: ${routingDecision.model} (bypassing pinned ${existingSession.tier})`
               );
               parsed.model = routingDecision.model;
               modelId = routingDecision.model;
@@ -49205,7 +49205,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               sessionStore.touchSession(effectiveSessionId);
             } else {
               console.log(
-                `[ClawRouter] Session ${effectiveSessionId?.slice(0, 8)}... keeping pinned model: ${existingSession.model} (${existingSession.tier} >= ${routingDecision.tier})`
+                `[DanceRouter] Session ${effectiveSessionId?.slice(0, 8)}... keeping pinned model: ${existingSession.model} (${existingSession.tier} >= ${routingDecision.tier})`
               );
               parsed.model = existingSession.model;
               modelId = existingSession.model;
@@ -49230,7 +49230,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
               );
               if (escalation) {
                 console.log(
-                  `[ClawRouter] \u26A1 3-strike escalation: ${existingSession.model} \u2192 ${escalation.model} (${existingSession.tier} \u2192 ${escalation.tier})`
+                  `[DanceRouter] \u26A1 3-strike escalation: ${existingSession.model} \u2192 ${escalation.model} (${existingSession.tier} \u2192 ${escalation.tier})`
                 );
                 parsed.model = escalation.model;
                 modelId = escalation.model;
@@ -49252,7 +49252,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
                 routingDecision.tier
               );
               console.log(
-                `[ClawRouter] Session ${effectiveSessionId.slice(0, 8)}... pinned to model: ${routingDecision.model}`
+                `[DanceRouter] Session ${effectiveSessionId.slice(0, 8)}... pinned to model: ${routingDecision.model}`
               );
             }
           }
@@ -49267,8 +49267,8 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       }
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : String(err);
-      console.error(`[ClawRouter] Routing error: ${errorMsg}`);
-      console.error(`[ClawRouter] Need help? Run: npx @blockrun/clawrouter doctor`);
+      console.error(`[DanceRouter] Routing error: ${errorMsg}`);
+      console.error(`[DanceRouter] Need help? Run: npx @dancerouter/dance-router doctor`);
       options.onError?.(new Error(`Routing failed: ${errorMsg}`));
     }
   }
@@ -49278,7 +49278,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
   if (autoCompress && requestSizeKB > compressionThreshold) {
     try {
       console.log(
-        `[ClawRouter] Request size ${requestSizeKB}KB exceeds threshold ${compressionThreshold}KB, applying compression...`
+        `[DanceRouter] Request size ${requestSizeKB}KB exceeds threshold ${compressionThreshold}KB, applying compression...`
       );
       const parsed = JSON.parse(body.toString());
       if (parsed.messages && parsed.messages.length > 0 && shouldCompress(parsed.messages)) {
@@ -49311,14 +49311,14 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
         const compressedSizeKB = Math.ceil(compressionResult.compressedChars / 1024);
         const savings = ((requestSizeKB - compressedSizeKB) / requestSizeKB * 100).toFixed(1);
         console.log(
-          `[ClawRouter] Compressed ${requestSizeKB}KB \u2192 ${compressedSizeKB}KB (${savings}% reduction)`
+          `[DanceRouter] Compressed ${requestSizeKB}KB \u2192 ${compressedSizeKB}KB (${savings}% reduction)`
         );
         parsed.messages = compressionResult.messages;
         body = Buffer.from(JSON.stringify(parsed));
       }
     } catch (err) {
       console.warn(
-        `[ClawRouter] Compression failed: ${err instanceof Error ? err.message : String(err)}`
+        `[DanceRouter] Compression failed: ${err instanceof Error ? err.message : String(err)}`
       );
     }
   }
@@ -49330,7 +49330,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
   if (responseCache2.shouldCache(body, reqHeaders)) {
     const cachedResponse = responseCache2.get(cacheKey2);
     if (cachedResponse) {
-      console.log(`[ClawRouter] Cache HIT for ${cachedResponse.model} (saved API call)`);
+      console.log(`[DanceRouter] Cache HIT for ${cachedResponse.model} (saved API call)`);
       res.writeHead(cachedResponse.status, cachedResponse.headers);
       res.end(cachedResponse.body);
       return;
@@ -49362,7 +49362,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       if (sufficiency.info.isEmpty || !sufficiency.sufficient) {
         const originalModel = modelId;
         console.log(
-          `[ClawRouter] Wallet ${sufficiency.info.isEmpty ? "empty" : "insufficient"} (${sufficiency.info.balanceUSD}), falling back to free model: ${FREE_MODEL} (requested: ${originalModel})`
+          `[DanceRouter] Wallet ${sufficiency.info.isEmpty ? "empty" : "insufficient"} (${sufficiency.info.balanceUSD}), falling back to free model: ${FREE_MODEL} (requested: ${originalModel})`
         );
         modelId = FREE_MODEL;
         isFreeModel = true;
@@ -49399,16 +49399,16 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
     const projectedCostUsd = runCostUsd + thisReqEstUsd;
     if (projectedCostUsd > options.maxCostPerRunUsd) {
       console.log(
-        `[ClawRouter] Cost cap exceeded for session ${effectiveSessionId.slice(0, 8)}...: projected $${projectedCostUsd.toFixed(4)} (spent $${runCostUsd.toFixed(4)} + est $${thisReqEstUsd.toFixed(4)}) > $${options.maxCostPerRunUsd} limit`
+        `[DanceRouter] Cost cap exceeded for session ${effectiveSessionId.slice(0, 8)}...: projected $${projectedCostUsd.toFixed(4)} (spent $${runCostUsd.toFixed(4)} + est $${thisReqEstUsd.toFixed(4)}) > $${options.maxCostPerRunUsd} limit`
       );
       res.writeHead(429, {
         "Content-Type": "application/json",
-        "X-ClawRouter-Cost-Cap-Exceeded": "1"
+        "X-DanceRouter-Cost-Cap-Exceeded": "1"
       });
       res.end(
         JSON.stringify({
           error: {
-            message: `ClawRouter cost cap exceeded: projected spend $${projectedCostUsd.toFixed(4)} (spent $${runCostUsd.toFixed(4)} + est $${thisReqEstUsd.toFixed(4)}) would exceed limit $${options.maxCostPerRunUsd}`,
+            message: `DanceRouter cost cap exceeded: projected spend $${projectedCostUsd.toFixed(4)} (spent $${runCostUsd.toFixed(4)} + est $${thisReqEstUsd.toFixed(4)}) would exceed limit $${options.maxCostPerRunUsd}`,
             type: "cost_cap_exceeded",
             code: "cost_cap_exceeded"
           }
@@ -49430,17 +49430,17 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       });
       if (!canAffordAnyNonFreeModel) {
         console.log(
-          `[ClawRouter] Budget insufficient for agentic/complex session ${effectiveSessionId.slice(0, 8)}...: $${Math.max(0, remainingUsd).toFixed(4)} remaining \u2014 blocking (silent downgrade would corrupt tool/complex responses)`
+          `[DanceRouter] Budget insufficient for agentic/complex session ${effectiveSessionId.slice(0, 8)}...: $${Math.max(0, remainingUsd).toFixed(4)} remaining \u2014 blocking (silent downgrade would corrupt tool/complex responses)`
         );
         res.writeHead(429, {
           "Content-Type": "application/json",
-          "X-ClawRouter-Cost-Cap-Exceeded": "1",
-          "X-ClawRouter-Budget-Mode": "blocked"
+          "X-DanceRouter-Cost-Cap-Exceeded": "1",
+          "X-DanceRouter-Budget-Mode": "blocked"
         });
         res.end(
           JSON.stringify({
             error: {
-              message: `ClawRouter budget exhausted: $${Math.max(0, remainingUsd).toFixed(4)} remaining (limit: $${options.maxCostPerRunUsd}). Increase maxCostPerRun to continue.`,
+              message: `DanceRouter budget exhausted: $${Math.max(0, remainingUsd).toFixed(4)} remaining (limit: $${options.maxCostPerRunUsd}). Increase maxCostPerRun to continue.`,
               type: "cost_cap_exceeded",
               code: "budget_exhausted"
             }
@@ -49454,17 +49454,17 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       const canAfford = !est || Number(est) / 1e6 <= remainingUsd;
       if (!canAfford) {
         console.log(
-          `[ClawRouter] Budget insufficient for explicit model ${modelId} in session ${effectiveSessionId.slice(0, 8)}...: $${Math.max(0, remainingUsd).toFixed(4)} remaining \u2014 blocking (user explicitly chose ${modelId})`
+          `[DanceRouter] Budget insufficient for explicit model ${modelId} in session ${effectiveSessionId.slice(0, 8)}...: $${Math.max(0, remainingUsd).toFixed(4)} remaining \u2014 blocking (user explicitly chose ${modelId})`
         );
         res.writeHead(429, {
           "Content-Type": "application/json",
-          "X-ClawRouter-Cost-Cap-Exceeded": "1",
-          "X-ClawRouter-Budget-Mode": "blocked"
+          "X-DanceRouter-Cost-Cap-Exceeded": "1",
+          "X-DanceRouter-Budget-Mode": "blocked"
         });
         res.end(
           JSON.stringify({
             error: {
-              message: `ClawRouter budget exhausted: $${Math.max(0, remainingUsd).toFixed(4)} remaining (limit: $${options.maxCostPerRunUsd}). Increase maxCostPerRun to continue using ${modelId}.`,
+              message: `DanceRouter budget exhausted: $${Math.max(0, remainingUsd).toFixed(4)} remaining (limit: $${options.maxCostPerRunUsd}). Increase maxCostPerRun to continue using ${modelId}.`,
               type: "cost_cap_exceeded",
               code: "budget_exhausted"
             }
@@ -49538,21 +49538,21 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       const contextExcluded = fullChain.filter((m) => !contextFiltered.includes(m));
       if (contextExcluded.length > 0) {
         console.log(
-          `[ClawRouter] Context filter (~${estimatedTotalTokens} tokens): excluded ${contextExcluded.join(", ")}`
+          `[DanceRouter] Context filter (~${estimatedTotalTokens} tokens): excluded ${contextExcluded.join(", ")}`
         );
       }
       const excludeFiltered = filterByExcludeList(contextFiltered, excludeList);
       const excludeExcluded = contextFiltered.filter((m) => !excludeFiltered.includes(m));
       if (excludeExcluded.length > 0) {
         console.log(
-          `[ClawRouter] Exclude filter: excluded ${excludeExcluded.join(", ")} (user preference)`
+          `[DanceRouter] Exclude filter: excluded ${excludeExcluded.join(", ")} (user preference)`
         );
       }
       let toolFiltered = filterByToolCalling(excludeFiltered, hasTools, supportsToolCalling);
       const toolExcluded = excludeFiltered.filter((m) => !toolFiltered.includes(m));
       if (toolExcluded.length > 0) {
         console.log(
-          `[ClawRouter] Tool-calling filter: excluded ${toolExcluded.join(", ")} (no structured function call support)`
+          `[DanceRouter] Tool-calling filter: excluded ${toolExcluded.join(", ")} (no structured function call support)`
         );
       }
       const TOOL_NONCOMPLIANT_MODELS = [
@@ -49565,7 +49565,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
         if (compliant.length > 0 && compliant.length < toolFiltered.length) {
           const dropped = toolFiltered.filter((m) => TOOL_NONCOMPLIANT_MODELS.includes(m));
           console.log(
-            `[ClawRouter] Tool-compliance filter: excluded ${dropped.join(", ")} (unreliable tool schema handling)`
+            `[DanceRouter] Tool-compliance filter: excluded ${dropped.join(", ")} (unreliable tool schema handling)`
           );
           toolFiltered = compliant;
         }
@@ -49574,7 +49574,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       const visionExcluded = toolFiltered.filter((m) => !visionFiltered.includes(m));
       if (visionExcluded.length > 0) {
         console.log(
-          `[ClawRouter] Vision filter: excluded ${visionExcluded.join(", ")} (no vision support)`
+          `[DanceRouter] Vision filter: excluded ${visionExcluded.join(", ")} (no vision support)`
         );
       }
       modelsToTry = visionFiltered.slice(0, MAX_FALLBACK_ATTEMPTS);
@@ -49601,11 +49601,11 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       if (isComplexOrAgenticFilter && filteredToFreeOnly) {
         const budgetSummary = `$${Math.max(0, remainingUsd).toFixed(4)} remaining (limit: $${options.maxCostPerRunUsd})`;
         console.log(
-          `[ClawRouter] Budget filter left only free model for complex/agentic session \u2014 blocking (${budgetSummary})`
+          `[DanceRouter] Budget filter left only free model for complex/agentic session \u2014 blocking (${budgetSummary})`
         );
         const errPayload = JSON.stringify({
           error: {
-            message: `ClawRouter budget exhausted: remaining budget (${budgetSummary}) cannot support a complex/tool request. Increase maxCostPerRun to continue.`,
+            message: `DanceRouter budget exhausted: remaining budget (${budgetSummary}) cannot support a complex/tool request. Increase maxCostPerRun to continue.`,
             type: "cost_cap_exceeded",
             code: "budget_exhausted"
           }
@@ -49621,8 +49621,8 @@ data: [DONE]
         } else {
           res.writeHead(429, {
             "Content-Type": "application/json",
-            "X-ClawRouter-Cost-Cap-Exceeded": "1",
-            "X-ClawRouter-Budget-Mode": "blocked"
+            "X-DanceRouter-Cost-Cap-Exceeded": "1",
+            "X-DanceRouter-Budget-Mode": "blocked"
           });
           res.end(errPayload);
         }
@@ -49632,7 +49632,7 @@ data: [DONE]
       if (excluded.length > 0) {
         const budgetSummary = remainingUsd > 0 ? `$${remainingUsd.toFixed(4)} remaining` : `budget exhausted ($${runCostUsd.toFixed(4)}/$${options.maxCostPerRunUsd})`;
         console.log(
-          `[ClawRouter] Budget downgrade (${budgetSummary}): excluded ${excluded.join(", ")}`
+          `[DanceRouter] Budget downgrade (${budgetSummary}): excluded ${excluded.join(", ")}`
         );
         const fromModel = excluded[0];
         const usingFree = modelsToTry.length === 1 && modelsToTry[0] === FREE_MODEL;
@@ -49659,7 +49659,7 @@ data: [DONE]
       if (globalController.signal.aborted) {
         throw new Error(`Request timed out after ${timeoutMs}ms`);
       }
-      console.log(`[ClawRouter] Trying model ${i + 1}/${modelsToTry.length}: ${tryModel}`);
+      console.log(`[DanceRouter] Trying model ${i + 1}/${modelsToTry.length}: ${tryModel}`);
       const modelController = new AbortController();
       const modelTimeoutId = setTimeout(() => modelController.abort(), PER_MODEL_TIMEOUT_MS);
       const combinedSignal = AbortSignal.any([globalController.signal, modelController.signal]);
@@ -49680,7 +49680,7 @@ data: [DONE]
       }
       if (!result.success && modelController.signal.aborted && !isLastAttempt) {
         console.log(
-          `[ClawRouter] Model ${tryModel} timed out after ${PER_MODEL_TIMEOUT_MS}ms, trying fallback`
+          `[DanceRouter] Model ${tryModel} timed out after ${PER_MODEL_TIMEOUT_MS}ms, trying fallback`
         );
         recordProviderError(tryModel, "server_error");
         continue;
@@ -49688,7 +49688,7 @@ data: [DONE]
       if (result.success && result.response) {
         upstream = result.response;
         actualModelUsed = tryModel;
-        console.log(`[ClawRouter] Success with model: ${tryModel}`);
+        console.log(`[DanceRouter] Success with model: ${tryModel}`);
         if (options.maxCostPerRunUsd && effectiveSessionId && tryModel !== FREE_MODEL) {
           const costEst = estimateAmount(tryModel, body.length, maxTokens);
           if (costEst) {
@@ -49716,13 +49716,13 @@ data: [DONE]
         });
         const freeIdx = modelsToTry.indexOf(FREE_MODEL);
         if (freeIdx > i + 1) {
-          console.log(`[ClawRouter] Payment error \u2014 skipping to free model: ${FREE_MODEL}`);
+          console.log(`[DanceRouter] Payment error \u2014 skipping to free model: ${FREE_MODEL}`);
           i = freeIdx - 1;
           continue;
         }
         if (freeIdx === -1) {
           modelsToTry.push(FREE_MODEL);
-          console.log(`[ClawRouter] Payment error \u2014 appending free model: ${FREE_MODEL}`);
+          console.log(`[DanceRouter] Payment error \u2014 appending free model: ${FREE_MODEL}`);
           continue;
         }
       }
@@ -49731,7 +49731,7 @@ data: [DONE]
         const isUnknownExplicitModel = isExplicitModelError && /unknown.*model|invalid.*model/i.test(result.errorBody || "");
         if (isUnknownExplicitModel) {
           console.log(
-            `[ClawRouter] Explicit model error from ${tryModel}, not falling back: ${result.errorBody?.slice(0, 100)}`
+            `[DanceRouter] Explicit model error from ${tryModel}, not falling back: ${result.errorBody?.slice(0, 100)}`
           );
           break;
         }
@@ -49742,7 +49742,7 @@ data: [DONE]
         if (errorCat === "rate_limited") {
           if (!isLastAttempt && !globalController.signal.aborted) {
             console.log(
-              `[ClawRouter] Rate-limited on ${tryModel}, retrying in 200ms before failover`
+              `[DanceRouter] Rate-limited on ${tryModel}, retrying in 200ms before failover`
             );
             await new Promise((resolve) => setTimeout(resolve, 200));
             if (!globalController.signal.aborted) {
@@ -49770,7 +49770,7 @@ data: [DONE]
               if (retryResult.success && retryResult.response) {
                 upstream = retryResult.response;
                 actualModelUsed = tryModel;
-                console.log(`[ClawRouter] Rate-limit retry succeeded for: ${tryModel}`);
+                console.log(`[DanceRouter] Rate-limit retry succeeded for: ${tryModel}`);
                 if (options.maxCostPerRunUsd && effectiveSessionId && tryModel !== FREE_MODEL) {
                   const costEst = estimateAmount(tryModel, body.length, maxTokens);
                   if (costEst) {
@@ -49787,7 +49787,7 @@ data: [DONE]
             if (parsed.update_available) {
               console.log("");
               console.log(
-                `\x1B[33m\u2B06\uFE0F  ClawRouter ${parsed.update_available} available (you have ${VERSION})\x1B[0m`
+                `\x1B[33m\u2B06\uFE0F  DanceRouter ${parsed.update_available} available (you have ${VERSION})\x1B[0m`
               );
               console.log(
                 `   Run: \x1B[36mcurl -fsSL ${parsed.update_url || "https://blockrun.ai/ClawRouter-update"} | bash\x1B[0m`
@@ -49800,17 +49800,17 @@ data: [DONE]
           markOverloaded(tryModel);
         } else if (errorCat === "auth_failure" || errorCat === "quota_exceeded") {
           console.log(
-            `[ClawRouter] \u{1F511} ${errorCat === "auth_failure" ? "Auth failure" : "Quota exceeded"} for ${tryModel} \u2014 check provider config`
+            `[DanceRouter] \u{1F511} ${errorCat === "auth_failure" ? "Auth failure" : "Quota exceeded"} for ${tryModel} \u2014 check provider config`
           );
         }
         console.log(
-          `[ClawRouter] Provider error from ${tryModel}, trying fallback: ${result.errorBody?.slice(0, 100)}`
+          `[DanceRouter] Provider error from ${tryModel}, trying fallback: ${result.errorBody?.slice(0, 100)}`
         );
         continue;
       }
       if (!result.isProviderError) {
         console.log(
-          `[ClawRouter] Non-provider error from ${tryModel}, not retrying: ${result.errorBody?.slice(0, 100)}`
+          `[DanceRouter] Non-provider error from ${tryModel}, not retrying: ${result.errorBody?.slice(0, 100)}`
         );
       }
       break;
@@ -49821,7 +49821,7 @@ data: [DONE]
       heartbeatInterval = void 0;
     }
     if (debugMode && headersSentEarly && routingDecision) {
-      const debugComment = `: x-clawrouter-debug profile=${routingProfile ?? "auto"} tier=${routingDecision.tier} model=${actualModelUsed} agentic=${routingDecision.agenticScore?.toFixed(2) ?? "n/a"} confidence=${routingDecision.confidence.toFixed(2)} reasoning=${routingDecision.reasoning}
+      const debugComment = `: x-dancerouter-debug profile=${routingProfile ?? "auto"} tier=${routingDecision.tier} model=${actualModelUsed} agentic=${routingDecision.agenticScore?.toFixed(2) ?? "n/a"} confidence=${routingDecision.confidence.toFixed(2)} reasoning=${routingDecision.reasoning}
 
 `;
       safeWrite(res, debugComment);
@@ -49847,14 +49847,14 @@ data: [DONE]
       if (effectiveSessionId) {
         sessionStore.setSession(effectiveSessionId, actualModelUsed, routingDecision.tier);
         console.log(
-          `[ClawRouter] Session ${effectiveSessionId.slice(0, 8)}... updated pin to fallback: ${actualModelUsed}`
+          `[DanceRouter] Session ${effectiveSessionId.slice(0, 8)}... updated pin to fallback: ${actualModelUsed}`
         );
       }
     }
     if (!upstream) {
       const attemptSummary = failedAttempts.length > 0 ? failedAttempts.map((a) => `${a.model} (${a.reason})`).join(", ") : "unknown";
       const structuredMessage = failedAttempts.length > 0 ? `All ${failedAttempts.length} models failed. Tried: ${attemptSummary}` : "All models in fallback chain failed";
-      console.log(`[ClawRouter] ${structuredMessage}`);
+      console.log(`[DanceRouter] ${structuredMessage}`);
       const rawErrBody = lastError?.body || structuredMessage;
       const errStatus = lastError?.status || 502;
       const transformedErr = transformPaymentError(rawErrBody);
@@ -50055,18 +50055,18 @@ data: [DONE]
       responseHeaders["x-context-used-kb"] = String(originalContextSizeKB);
       responseHeaders["x-context-limit-kb"] = String(CONTEXT_LIMIT_KB);
       if (debugMode && routingDecision) {
-        responseHeaders["x-clawrouter-profile"] = routingProfile ?? "auto";
-        responseHeaders["x-clawrouter-tier"] = routingDecision.tier;
-        responseHeaders["x-clawrouter-model"] = actualModelUsed;
-        responseHeaders["x-clawrouter-confidence"] = routingDecision.confidence.toFixed(2);
-        responseHeaders["x-clawrouter-reasoning"] = routingDecision.reasoning;
+        responseHeaders["x-dancerouter-profile"] = routingProfile ?? "auto";
+        responseHeaders["x-dancerouter-tier"] = routingDecision.tier;
+        responseHeaders["x-dancerouter-model"] = actualModelUsed;
+        responseHeaders["x-dancerouter-confidence"] = routingDecision.confidence.toFixed(2);
+        responseHeaders["x-dancerouter-reasoning"] = routingDecision.reasoning;
         if (routingDecision.agenticScore !== void 0) {
-          responseHeaders["x-clawrouter-agentic-score"] = routingDecision.agenticScore.toFixed(2);
+          responseHeaders["x-dancerouter-agentic-score"] = routingDecision.agenticScore.toFixed(2);
         }
       }
       if (routingDecision) {
-        responseHeaders["x-clawrouter-cost"] = routingDecision.costEstimate.toFixed(6);
-        responseHeaders["x-clawrouter-savings"] = `${(routingDecision.savings * 100).toFixed(0)}%`;
+        responseHeaders["x-dancerouter-cost"] = routingDecision.costEstimate.toFixed(6);
+        responseHeaders["x-dancerouter-savings"] = `${(routingDecision.savings * 100).toFixed(0)}%`;
       }
       const bodyParts = [];
       if (upstream.body) {
@@ -50109,8 +50109,8 @@ data: [DONE]
         }
       }
       if (budgetDowngradeHeaderMode) {
-        responseHeaders["x-clawrouter-budget-downgrade"] = "1";
-        responseHeaders["x-clawrouter-budget-mode"] = budgetDowngradeHeaderMode;
+        responseHeaders["x-dancerouter-budget-downgrade"] = "1";
+        responseHeaders["x-dancerouter-budget-mode"] = budgetDowngradeHeaderMode;
         budgetDowngradeHeaderMode = void 0;
       }
       responseHeaders["content-length"] = String(responseBody.length);
@@ -50132,7 +50132,7 @@ data: [DONE]
           model: actualModelUsed
         });
         console.log(
-          `[ClawRouter] Cached response for ${actualModelUsed} (${responseBody.length} bytes)`
+          `[DanceRouter] Cached response for ${actualModelUsed} (${responseBody.length} bytes)`
         );
       }
       try {
@@ -50154,7 +50154,7 @@ data: [DONE]
       if (events.length > 0) {
         sessionJournal.record(sessionId, events, actualModelUsed);
         console.log(
-          `[ClawRouter] Recorded ${events.length} events to session journal for session ${sessionId.slice(0, 8)}...`
+          `[DanceRouter] Recorded ${events.length} events to session journal for session ${sessionId.slice(0, 8)}...`
         );
       }
     }
@@ -50376,7 +50376,7 @@ var FileSpendControlStorage = class {
         return { limits, history };
       }
     } catch (err) {
-      console.error(`[ClawRouter] Failed to load spending data, starting fresh: ${err}`);
+      console.error(`[DanceRouter] Failed to load spending data, starting fresh: ${err}`);
     }
     return null;
   }
@@ -50389,7 +50389,7 @@ var FileSpendControlStorage = class {
         mode: 384
       });
     } catch (err) {
-      console.error(`[ClawRouter] Failed to save spending data: ${err}`);
+      console.error(`[DanceRouter] Failed to save spending data: ${err}`);
     }
   }
 };
@@ -50959,7 +50959,7 @@ async function startProxyInBackground(api) {
       `Model exclusions active (${startupExclusions.size}): ${[...startupExclusions].join(", ")}`
     );
   }
-  api.logger.info(`ClawRouter ready \u2014 smart routing enabled`);
+  api.logger.info(`DanceRouter ready \u2014 smart routing enabled`);
   api.logger.info(`Pricing: Simple ~$0.001 | Code ~$0.01 | Complex ~$0.05 | Free: $0`);
   const currentChain = await resolvePaymentChain();
   const displayAddress = currentChain === "solana" && proxy.solanaAddress ? proxy.solanaAddress : wallet.address;
@@ -50984,7 +50984,7 @@ async function startProxyInBackground(api) {
 async function createStatsCommand() {
   return {
     name: "stats",
-    description: "Show ClawRouter usage statistics and cost savings",
+    description: "Show DanceRouter usage statistics and cost savings",
     acceptsArgs: true,
     requireAuth: false,
     handler: async (ctx) => {
@@ -51115,15 +51115,15 @@ async function createWalletCommand() {
       }
       if (!walletKey || !address2) {
         return {
-          text: `No ClawRouter wallet found.
+          text: `No DanceRouter wallet found.
 
-Run \`openclaw plugins install @blockrun/clawrouter\` to generate a wallet.`,
+Run \`openclaw plugins install @dancerouter/dance-router\` to generate a wallet.`,
           isError: true
         };
       }
       if (subcommand === "export") {
         const lines = [
-          "**ClawRouter Wallet Export**",
+          "**DanceRouter Wallet Export**",
           "",
           "**SECURITY WARNING**: Your private key and mnemonic control your wallet funds.",
           "Never share these. Anyone with them can spend your USDC.",
@@ -51292,7 +51292,7 @@ Run \`openclaw plugins install @blockrun/clawrouter\` to generate a wallet.`,
       }
       return {
         text: [
-          "**ClawRouter Wallet**",
+          "**DanceRouter Wallet**",
           "",
           `**Payment Chain:** ${currentChain === "solana" ? "Solana" : "Base (EVM)"}`,
           "",
@@ -51318,14 +51318,16 @@ Run \`openclaw plugins install @blockrun/clawrouter\` to generate a wallet.`,
   };
 }
 var plugin = {
-  id: "clawrouter",
-  name: "ClawRouter",
-  description: "Smart LLM router \u2014 30+ models, x402 micropayments, 78% cost savings",
+  id: "dancerouter",
+  name: "DanceRouter",
+  description: "Dance-industry LLM router for agents \u2014 30+ models, x402 micropayments, local smart routing",
   version: VERSION,
   register(api) {
-    const isDisabled = process["env"].CLAWROUTER_DISABLED === "true" || process["env"].CLAWROUTER_DISABLED === "1";
+    const isDisabled = process["env"].CLAWROUTER_DISABLED === "true" || process["env"].CLAWROUTER_DISABLED === "1" || process["env"].DANCEROUTER_DISABLED === "true" || process["env"].DANCEROUTER_DISABLED === "1";
     if (isDisabled) {
-      api.logger.info("ClawRouter disabled (CLAWROUTER_DISABLED=true). Using default routing.");
+      api.logger.info(
+        "DanceRouter disabled (CLAWROUTER_DISABLED or DANCEROUTER_DISABLED). Using default routing."
+      );
       return;
     }
     if (isCompletionMode()) {
@@ -51370,7 +51372,7 @@ var plugin = {
           if (PARTNER_SERVICES.length === 0) {
             return { text: "No partner APIs available." };
           }
-          const lines = ["**Partner APIs** (paid via your ClawRouter wallet)", ""];
+          const lines = ["**Partner APIs** (paid via your DanceRouter wallet)", ""];
           for (const svc of PARTNER_SERVICES) {
             lines.push(`**${svc.name}** (${svc.partner})`);
             lines.push(`  ${svc.description}`);
@@ -51413,7 +51415,7 @@ var plugin = {
       );
     });
     api.registerService({
-      id: "clawrouter-proxy",
+      id: "dancerouter-proxy",
       start: () => {
       },
       stop: async () => {
